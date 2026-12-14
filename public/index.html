@@ -1,626 +1,1007 @@
 <!DOCTYPE html>
-<html lang="pt-BR" style="scroll-behavior: smooth;">
+<html lang="pt-BR" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>TECSEG | Internet de Fibra Óptica e Segurança Eletrônica</title>
+    <title>TECSEG | Internet Fibra Óptica e Segurança Eletrônica em Vigia - PA</title>
+    <meta name="description" content="Internet Fibra Óptica de ultravelocidade, CFTV, Alarmes, Cercas Elétricas e Automação em Vigia - PA. Atendimento rápido e humanizado.">
+
+    <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
+
+    <!-- Configuração do Tailwind -->
     <script>
         tailwind.config = {
             theme: {
                 extend: {
                     colors: {
-                        'tecseg-primary': '#ffc107', // Amarelo/Ouro
-                        'tecseg-dark': '#1a1a1a', // Preto/Escuro
-                        'tecseg-light': '#f5f5f5', // Quase Branco
+                        'tecseg-primary': '#ffc107', // Amarelo Ouro
+                        'tecseg-primary-hover': '#e0a800',
+                        'tecseg-dark': '#111827',    // Preto/Grafite Moderno
+                        'tecseg-darker': '#090d16',
+                        'tecseg-light': '#f8fafc',
                     },
                     fontFamily: {
                         sans: ['Inter', 'sans-serif'],
-                    },
-                    // Animações para o Teste de Conexão e Alerta de Preço
-                    keyframes: {
-                        pulseYellow: {
-                            '0%, 100%': { opacity: 1, transform: 'scale(1)' },
-                            '50%': { opacity: 0.5, transform: 'scale(1.05)' },
-                        },
-                        fadeInDown: {
-                            '0%': { opacity: 0, transform: 'translateY(-20px)' },
-                            '100%': { opacity: 1, transform: 'translateY(0)' },
-                        }
-                    },
-                    animation: {
-                        pulseYellow: 'pulseYellow 2s cubic-bezier(0.4, 0, 0.6, 1) infinite',
-                        fadeInDown: 'fadeInDown 1s ease-out forwards',
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
                     }
                 }
             }
         }
     </script>
+
     <style>
-        /* Estilo para a fonte Inter */
-        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap');
-
-        /* Transição global para todos os elementos (efeito moderno) */
-        * { transition: all 0.3s ease-in-out; }
-
-        /* Estilo para a animação do Teste de Conexão */
-        #speed-dial {
-            transform: rotate(-135deg); /* Posição inicial (0) */
-            transition: transform 1.5s ease-out;
+        /* Barra de Progresso de Rolagem no Topo */
+        #scroll-progress {
+            width: 0%;
+            transition: width 0.08s linear;
         }
 
-        /* Destaque para a falta de preço (Ainda pendente do usuário) */
-        .price-alert {
-            animation: pulse 1s infinite;
-        }
-
-        /* Efeito de rolagem para elementos */
-        .scroll-fade {
+        /* Efeitos de Entrada ao Rolar (Scroll Reveal Direcional) */
+        .reveal {
             opacity: 0;
-            transform: translateY(40px);
-            transition: all 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94); /* Curva de animação moderna */
+            transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+            will-change: opacity, transform;
         }
-        .scroll-fade.show {
+        .reveal[data-anim="up"] {
+            transform: translateY(34px);
+        }
+        .reveal[data-anim="left"] {
+            transform: translateX(-42px);
+        }
+        .reveal[data-anim="right"] {
+            transform: translateX(42px);
+        }
+        .reveal[data-anim="zoom"] {
+            transform: scale(0.95) translateY(20px);
+        }
+        .reveal.active {
             opacity: 1;
-            transform: translateY(0);
+            transform: translate3d(0, 0, 0) scale(1);
         }
 
-        /* Header moderno ao rolar */
-        #header.scrolled {
-            background: rgba(255,255,255,0.95);
-            backdrop-filter: blur(10px);
-            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
-            padding-top: 8px !important;
-            padding-bottom: 8px !important;
-            transition: all 0.4s ease-in-out;
+        /* Efeitos de Hover nos Cards de Planos de Fibra */
+        .plan-card-light {
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s ease, border-color 0.35s ease;
+        }
+        .plan-card-light::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #ffc107, #f59e0b);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .plan-card-light:hover {
+            transform: translateY(-8px);
+            border-color: rgba(255, 193, 7, 0.75);
+            box-shadow: 0 22px 40px -12px rgba(17, 24, 39, 0.16), 0 0 0 1px rgba(255, 193, 7, 0.35);
+        }
+        .plan-card-light:hover::before {
+            transform: scaleX(1);
+        }
+        .plan-card-light .plan-speed,
+        .plan-card-light .plan-price {
+            transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), color 0.35s ease;
+        }
+        .plan-card-light:hover .plan-speed {
+            transform: translateX(4px) scale(1.03);
+            color: #d97706;
+        }
+        .plan-card-light:hover .plan-price {
+            transform: translateX(4px);
         }
 
-        /* Estilo para o slider (melhora a transição) */
-        .slide {
-            transition: opacity 1s ease-in-out;
+        .plan-card-featured {
+            position: relative;
+            transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s ease, border-color 0.35s ease;
+        }
+        .plan-card-featured:hover {
+            transform: translateY(-18px) scale(1.015);
+            border-color: #ffd54f;
+            box-shadow: 0 26px 50px -10px rgba(255, 193, 7, 0.28), 0 0 28px rgba(255, 193, 7, 0.18);
         }
 
+        /* Ponteiro do Velocímetro */
+        #speed-dial {
+            transform: rotate(-135deg);
+            transition: transform 0.22s ease-out;
+        }
+
+        /* Pulso suave no botão WhatsApp */
+        @keyframes pulse-ring {
+            0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.7); }
+            70% { transform: scale(1); box-shadow: 0 0 0 12px rgba(34, 197, 94, 0); }
+            100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(34, 197, 94, 0); }
+        }
+        .whatsapp-pulse {
+            animation: pulse-ring 2.5s infinite;
+        }
+
+        /* Efeitos Tecnológicos na Seção de Slides e Modal */
+        .tech-grid-bg {
+            background-image:
+                linear-gradient(to right, rgba(255, 193, 7, 0.06) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 193, 7, 0.06) 1px, transparent 1px);
+            background-size: 42px 42px;
+        }
+
+        .tech-glow {
+            background: radial-gradient(circle at 20% 50%, rgba(255, 193, 7, 0.14), transparent 55%),
+                        radial-gradient(circle at 80% 30%, rgba(56, 189, 248, 0.09), transparent 50%);
+        }
+
+        .tech-modal-card {
+            box-shadow: 0 28px 70px -12px rgba(0, 0, 0, 0.85), 0 0 0 1px rgba(255, 193, 7, 0.22), 0 0 36px rgba(255, 193, 7, 0.12);
+        }
+
+        /* Entrada Direcional dos Textos do Slide */
+        .slide-enter-left {
+            opacity: 0;
+            transform: translateX(-55px);
+            transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1), transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .slide-enter-right {
+            opacity: 0;
+            transform: translateX(55px);
+            transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1), transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .slide-enter-up {
+            opacity: 0;
+            transform: translateY(34px);
+            transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1), transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .slide.slide-active .slide-enter-left,
+        .slide.slide-active .slide-enter-right,
+        .slide.slide-active .slide-enter-up {
+            opacity: 1;
+            transform: translate3d(0, 0, 0);
+        }
+
+        .slide.slide-active .delay-1 { transition-delay: 0.08s; }
+        .slide.slide-active .delay-2 { transition-delay: 0.20s; }
+        .slide.slide-active .delay-3 { transition-delay: 0.34s; }
+        .slide.slide-active .delay-4 { transition-delay: 0.48s; }
+
+        @keyframes progressFill {
+            from { width: 0%; }
+            to { width: 100%; }
+        }
+
+        #slide-progress-bar {
+            width: 0%;
+        }
+
+        #slide-progress-bar.running {
+            animation: progressFill 7000ms linear forwards;
+        }
     </style>
 </head>
 
-<body class="font-sans text-tecseg-dark bg-white">
+<body class="font-sans text-tecseg-dark bg-white antialiased selection:bg-tecseg-primary selection:text-tecseg-dark">
 
-    <header id="header" class="fixed w-full z-50 bg-white shadow-md transition-all duration-300">
-    <nav class="w-full mx-auto px-2 sm:px-4 py-4 flex justify-between items-center">
-        <a href="#hero" class="flex items-center space-x-1 sm:space-x-2">
-            <img src="https://i.imgur.com/4aPFJyI.jpeg" alt="Logo 1" class="h-12 sm:h-10 border border-gray-100">
-           </a>
+    <!-- NAVBAR FIXA E MODERNA -->
+    <header id="header" class="fixed top-0 w-full z-50 bg-white/95 backdrop-blur-md border-b border-gray-100 transition-all duration-300">
+        <nav class="container mx-auto px-4 lg:px-8 py-3 flex justify-between items-center">
 
-        <div class="hidden md:flex space-x-4 text-sm font-medium items-center">
-            <a href="#quem-somos" class="py-2 px-3 hover:text-tecseg-primary transition duration-300 rounded-lg">Inicio</a>
-            <a href="#planos" class="py-2 px-3 hover:text-tecseg-primary transition duration-300 rounded-lg">Internet</a>
-            <a href="#seguranca" class="py-2 px-3 hover:text-tecseg-primary transition duration-300 rounded-lg">Segurança Eletrônica</a>
-            <a href="#teste" class="py-2 px-3 hover:text-tecseg-primary transition duration-300 rounded-lg">Teste de Conexão</a>
-            <a href="#contato" class="py-2 px-3 hover:text-tecseg-primary transition duration-300 rounded-lg">Contato</a>
-            <a href="suporte.html" target="_blank" class="bg-blue-600 text-white py-2.5 px-5 rounded-full shadow-lg hover:bg-blue-700 transition duration-300 font-bold flex items-center ml-4 group">
-                <svg class="w-4 h-4 mr-2 group-hover:scale-110 transition" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12.04 2C7.26 2 3.32 5.94 3.32 10.72c0 2.21.78 4.31 2.22 5.92L4 20l4.3-1.12c1.55.88 3.3 1.34 5.06 1.34C16.82 20.22 20.76 16.28 20.76 11.5c0-4.78-3.94-8.72-8.72-8.72zm.04 15.34c-1.63 0-3.15-.43-4.48-1.2l-.32-.19-3.32.87.89-3.26-.2-.33c-.77-1.28-1.17-2.73-1.17-4.27 0-3.9 3.17-7.07 7.07-7.07 3.9 0 7.07 3.17 7.07 7.07 0 3.9-3.17 7.07-7.07 7.07zM15.42 12.58l-1.63-.8c-.1-.05-.22-.05-.32-.01-.1.04-.15.13-.21.24-.07.1-.14.23-.2.34s-.12.22-.18.33c-.07.1-.14.22-.22.3-.08.08-.18.14-.28.18-.1.04-.2.05-.31.02-.1-.04-.2-.1-.28-.2-.07-.08-.15-.17-.22-.27-.06-.11-.13-.2-.2-.29-.07-.09-.15-.17-.24-.22-.08-.05-.18-.08-.28-.08-.1 0-.17.02-.27.05-.1.04-.2.1-.28.18l-.22.24c-.06.09-.13.18-.19.29-.06.11-.12.23-.17.34-.05.11-.08.23-.08.36 0 .1.03.22.08.35.05.12.13.25.2.37.07.12.16.25.26.37.1.11.23.23.36.33.14.1.28.2.43.28.15.08.3.14.47.18.17.04.34.05.5.01.18-.04.35-.11.5-.2.15-.09.28-.2.4-.33.1-.1.2-.2.3-.31.06-.07.1-.15.15-.22.05-.08.08-.15.12-.22.04-.07.07-.15.09-.22.02-.07.03-.15.03-.23 0-.08-.01-.15-.03-.23-.02-.07-.05-.15-.09-.22z"/></svg>
-                Suporte Remoto
-            </a>
-            <a href="https://wa.me/5591980824195" target="_blank" class="bg-green-500 text-white py-2.5 px-5 rounded-full shadow-lg hover:bg-green-600 transition duration-300 font-bold flex items-center group">
-                <svg class="w-4 h-4 mr-2 group-hover:scale-110 transition" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12.04 2C7.26 2 3.32 5.94 3.32 10.72c0 2.21.78 4.31 2.22 5.92L4 20l4.3-1.12c1.55.88 3.3 1.34 5.06 1.34C16.82 20.22 20.76 16.28 20.76 11.5c0-4.78-3.94-8.72-8.72-8.72zm.04 15.34c-1.63 0-3.15-.43-4.48-1.2l-.32-.19-3.32.87.89-3.26-.2-.33c-.77-1.28-1.17-2.73-1.17-4.27 0-3.9 3.17-7.07 7.07-7.07 3.9 0 7.07 3.17 7.07 7.07 0 3.9-3.17 7.07-7.07 7.07zM15.42 12.58l-1.63-.8c-.1-.05-.22-.05-.32-.01-.1.04-.15.13-.21.24-.07.1-.14.23-.2.34s-.12.22-.18.33c-.07.1-.14.22-.22.3-.08.08-.18.14-.28.18-.1.04-.2.05-.31.02-.1-.04-.2-.1-.28-.2-.07-.08-.15-.17-.22-.27-.06-.11-.13-.2-.2-.29-.07-.09-.15-.17-.24-.22-.08-.05-.18-.08-.28-.08-.1 0-.17.02-.27.05-.1.04-.2.1-.28.18l-.22.24c-.06.09-.13.18-.19.29-.06.11-.12.23-.17.34-.05.11-.08.23-.08.36 0 .1.03.22.08.35.05.12.13.25.2.37.07.12.16.25.26.37.1.11.23.23.36.33.14.1.28.2.43.28.15.08.3.14.47.18.17.04.34.05.5.01.18-.04.35-.11.5-.2.15-.09.28-.2.4-.33.1-.1.2-.2.3-.31.06-.07.1-.15.15-.22.05-.08.08-.15.12-.22.04-.07.07-.15.09-.22.02-.07.03-.15.03-.23 0-.08-.01-.15-.03-.23-.02-.07-.05-.15-.09-.22z"/></svg>
-                WhatsApp
-            </a>
-        </div>
-
-        <button id="menu-button" class="md:hidden text-tecseg-dark focus:outline-none p-2 rounded-lg hover:bg-tecseg-light transition">
-            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
-        </button>
-    </nav>
-
-    <div id="mobile-menu" class="hidden md:hidden bg-tecseg-dark/95 backdrop-blur-sm absolute w-full shadow-xl transition-all duration-300">
-        <a href="#quem-somos" class="block py-3 px-6 text-white hover:bg-tecseg-primary hover:text-tecseg-dark transition">Inicio</a>
-        <a href="#planos" class="block py-3 px-6 text-white hover:bg-tecseg-primary hover:text-tecseg-dark transition">Internet</a>
-        <a href="#seguranca" class="block py-3 px-6 text-white hover:bg-tecseg-primary hover:text-tecseg-dark transition">Segurança Eletrônica</a>
-        <a href="#teste" class="block py-3 px-6 text-white hover:bg-tecseg-primary hover:text-tecseg-dark transition">Teste de Conexão</a>
-        <a href="#contato" class="block py-3 px-6 text-white hover:bg-tecseg-primary hover:text-tecseg-dark transition">Contato</a>
-
-        <a href="suporte.html" target="_blank" class="block py-3 px-6 bg-blue-700 text-white font-bold hover:bg-blue-800 transition">Suporte Remoto</a>
-        <a href="https://wa.me/5591980824195" target="_blank" class="block py-3 px-6 bg-green-600 text-white font-bold hover:bg-green-700 transition">WhatsApp</a>
-
-    </div>
-</header>
-
-    <main class="pt-20">
-
-       <section id="quem-somos" class="relative bg-tecseg-dark h-[65vh] md:h-[80vh] flex items-center justify-center overflow-hidden">
-            <div id="carousel" class="w-full h-full absolute inset-0">
-
-                <div class="slide absolute inset-0 opacity-100">
-    <img src="https://backend.intelbras.com/sites/default/files/2021-12/banner.jpg"
-         alt="Fibra Óptica Pura"
-         class="w-full h-full object-cover opacity-30">
-
-    <div class="absolute inset-0 flex flex-col justify-center items-start text-left p-8 md:px-20 lg:px-40 bg-black/40">
-        <h1 class="text-3xl sm:text-5xl md:text-6xl font-extrabold text-white mb-4 animate-fadeInDown">
-            Conectividade e Redes
-        </h1>
-
-        <p class="text-base sm:text-xl text-tecseg-light max-w-xl scroll-fade delay-300">
-            * Roteadores de alto desempenho e segurança.<br>
-            * Switches de alta performance<br>
-            * Cabos de internet.<br>
-            * Fontes
-        </p>
-
-        <div class="mt-8 flex flex-col sm:flex-row space-y-4 sm:space-y-0 sm:space-x-4">
-            <a href="atendimento.html"
-               class="border-2 border-tecseg-primary text-white font-bold py-3 px-8 rounded-full shadow-xl hover:bg-tecseg-primary hover:text-tecseg-dark transform hover:scale-105 transition duration-300 scroll-fade delay-600">
-                Suporte Remoto
+            <!-- Identidade Visual Limpa (Apenas Logo) -->
+            <a href="#inicio" class="flex items-center group">
+                <img src="https://i.imgur.com/4aPFJyI.jpeg" alt="Logo TECSEG" class="h-10 sm:h-12 w-auto rounded-lg shadow-sm group-hover:scale-105 transition-transform">
             </a>
 
-            <a href="atendimento.html"
-               class="border-2 border-tecseg-primary text-white font-bold py-3 px-8 rounded-full shadow-xl hover:bg-tecseg-primary hover:text-tecseg-dark transform hover:scale-105 transition duration-300 scroll-fade delay-600">
-                Solicitar Atendimento
-            </a>
-        </div>
-    </div>
-</div>
-
-
-<div class="slide absolute inset-0 opacity-0">
-    <img src="https://guiadecftv.com/wp-content/uploads/2025/08/voltagem-cerca-eletrica.png.webp"
-         alt="Tecnologia e Segurança"
-         class="w-full h-full object-cover opacity-30">
-
-    <div class="absolute inset-0 flex flex-col justify-center items-start text-left p-8 md:px-20 lg:px-40 bg-black/40">
-        <h2 class="text-3xl sm:text-5xl md:text-6xl font-extrabold text-white mb-4 animate-fadeInDown">
-            Segurança e Vigilância
-        </h2>
-
-        <p class="text-base sm:text-xl text-tecseg-light max-w-xl scroll-fade delay-300">
-            * Câmeras de Segurança (CFTV)<br>
-            * Sensores e Alarmes<br>
-            * Componentes para Cerca Elétrica
-        </p>
-
-        <div class="mt-8 flex flex-col sm:flex-row space-y-4 sm:space-y-0 sm:space-x-4">
-            <a href="atendimento.html"
-               class="border-2 border-tecseg-primary text-white font-bold py-3 px-8 rounded-full shadow-xl hover:bg-tecseg-primary hover:text-tecseg-dark transform hover:scale-105 transition duration-300 scroll-fade delay-600">
-                Suporte Remoto
-            </a>
-
-            <a href="atendimento.html"
-               class="border-2 border-tecseg-primary text-white font-bold py-3 px-8 rounded-full shadow-xl hover:bg-tecseg-primary hover:text-tecseg-dark transform hover:scale-105 transition duration-300 scroll-fade delay-600">
-                Solicitar Atendimento
-            </a>
-        </div>
-    </div>
-</div>
-
-
-<div class="slide absolute inset-0 opacity-0">
-    <img src="https://wallpapers.com/images/featured/eletricidade-gyv8rfi2lh5wzsoo.jpg"
-         alt="Acessórios e Elétrica"
-         class="w-full h-full object-cover opacity-30">
-
-    <div class="absolute inset-0 flex flex-col justify-center items-start text-left p-8 md:px-20 lg:px-40 bg-black/40">
-        <h2 class="text-3xl sm:text-5xl md:text-6xl font-extrabold text-white mb-4 animate-fadeInDown">
-            Acessórios e Elétrica
-        </h2>
-
-        <p class="text-base sm:text-xl text-tecseg-light max-w-xl scroll-fade delay-300">
-            * Tomadas e Adaptadores<br>
-            * Pilhas e Baterias<br>
-            * Peças para Automação
-        </p>
-
-        <div class="mt-8 flex flex-col sm:flex-row space-y-4 sm:space-y-0 sm:space-x-4">
-            <a href="atendimento.html"
-               class="border-2 border-tecseg-primary text-white font-bold py-3 px-8 rounded-full shadow-xl hover:bg-tecseg-primary hover:text-tecseg-dark transform hover:scale-105 transition duration-300 scroll-fade delay-600">
-                Suporte Remoto
-            </a>
-
-            <a href="atendimento.html"
-               class="border-2 border-tecseg-primary text-white font-bold py-3 px-8 rounded-full shadow-xl hover:bg-tecseg-primary hover:text-tecseg-dark transform hover:scale-105 transition duration-300 scroll-fade delay-600">
-                Solicitar Atendimento
-            </a>
-        </div>
-    </div>
-</div>
-
-
-<div class="slide absolute inset-0 opacity-0">
-    <img src="https://wallpapers.com/images/hd/thorough-communication-1kjuf3058jdxsxx8.jpg"
-         alt="Comunicação e Internet"
-         class="w-full h-full object-cover opacity-30">
-
-    <div class="absolute inset-0 flex flex-col justify-center items-start text-left p-8 md:px-20 lg:px-40 bg-black/40">
-        <h1 class="text-3xl sm:text-5xl md:text-6xl font-extrabold text-white mb-4 animate-fadeInDown">
-            Conexão que Transforma.
-        </h1>
-
-        <p class="text-base sm:text-xl text-tecseg-light max-w-xl scroll-fade delay-300">
-            Somos a <strong>TECSEG</strong>, levando internet de ultravelocidade para sua casa e empresa com a estabilidade da Fibra Óptica.
-        </p>
-
-        <div class="mt-8 flex flex-col sm:flex-row space-y-4 sm:space-y-0 sm:space-x-4">
-            <a href="atendimento.html"
-               class="border-2 border-tecseg-primary text-white font-bold py-3 px-8 rounded-full shadow-xl hover:bg-tecseg-primary hover:text-tecseg-dark transform hover:scale-105 transition duration-300 scroll-fade delay-600">
-                Suporte Remoto
-            </a>
-
-            <a href="atendimento.html"
-               class="border-2 border-tecseg-primary text-white font-bold py-3 px-8 rounded-full shadow-xl hover:bg-tecseg-primary hover:text-tecseg-dark transform hover:scale-105 transition duration-300 scroll-fade delay-600">
-                Solicitar Atendimento
-            </a>
-        </div>
-    </div>
-</div>
-
-
-<div class="slide absolute inset-0 opacity-0">
-    <img src="https://upgradeti.com.br/wp-content/uploads/2023/08/suporte-tecnico-de-TI-6.jpg"
-         alt="Suporte Técnico"
-         class="w-full h-full object-cover opacity-30">
-
-    <div class="absolute inset-0 flex flex-col justify-center items-start text-left p-8 md:px-20 lg:px-40 bg-black/40">
-        <h2 class="text-3xl sm:text-5xl md:text-6xl font-extrabold text-white mb-4 animate-fadeInDown">
-            Tecnologia, Segurança e Suporte.
-        </h2>
-
-        <p class="text-base sm:text-xl text-tecseg-light max-w-xl scroll-fade delay-300">
-            Mais do que internet, oferecemos a tranquilidade da segurança eletrônica e um atendimento de verdade.
-        </p>
-
-        <div class="mt-8 flex flex-col sm:flex-row space-y-4 sm:space-y-0 sm:space-x-4">
-            <a href="atendimento.html"
-               class="border-2 border-tecseg-primary text-white font-bold py-3 px-8 rounded-full shadow-xl hover:bg-tecseg-primary hover:text-tecseg-dark transform hover:scale-105 transition duration-300 scroll-fade delay-600">
-                Suporte Remoto
-            </a>
-
-            <a href="atendimento.html"
-               class="border-2 border-tecseg-primary text-white font-bold py-3 px-8 rounded-full shadow-xl hover:bg-tecseg-primary hover:text-tecseg-dark transform hover:scale-105 transition duration-300 scroll-fade delay-600">
-                Solicitar Atendimento
-            </a>
-        </div>
-    </div>
-</div>
-
-
-<div class="slide absolute inset-0 opacity-0">
-    <img src="https://informati.com.br/wp-content/uploads/2024/08/Gestao_e_Suporte_Tecnico_de_TI_Como_a_InformaTI_Pode_Transformar_sua_Empresa_Capa.png"
-         alt="Atendimento Local"
-         class="w-full h-full object-cover opacity-30">
-
-    <div class="absolute inset-0 flex flex-col justify-center items-start text-left p-8 md:px-20 lg:px-40 bg-black/40">
-        <h2 class="text-3xl sm:text-5xl md:text-6xl font-extrabold text-white mb-4 animate-fadeInDown">
-            Atendimento de Verdade.
-        </h2>
-
-        <p class="text-base sm:text-xl text-tecseg-light max-w-xl scroll-fade delay-300">
-            Aqui, você fala com quem resolve. Suporte humanizado e rápido, sempre que precisar.
-        </p>
-
-        <div class="mt-8 flex flex-col sm:flex-row space-y-4 sm:space-y-0 sm:space-x-4">
-            <a href="atendimento.html"
-               class="border-2 border-tecseg-primary text-white font-bold py-3 px-8 rounded-full shadow-xl hover:bg-tecseg-primary hover:text-tecseg-dark transform hover:scale-105 transition duration-300 scroll-fade delay-600">
-                Suporte Remoto
-            </a>
-
-            <a href="atendimento.html"
-               class="border-2 border-tecseg-primary text-white font-bold py-3 px-8 rounded-full shadow-xl hover:bg-tecseg-primary hover:text-tecseg-dark transform hover:scale-105 transition duration-300 scroll-fade delay-600">
-                Solicitar Atendimento
-            </a>
-        </div>
-    </div>
-</div>
-
+            <!-- Menu Desktop -->
+            <div class="hidden lg:flex items-center space-x-7 text-sm font-semibold text-gray-700">
+                <a href="#inicio" class="hover:text-tecseg-primary-hover transition">Início</a>
+                <a href="#planos" class="hover:text-tecseg-primary-hover transition">Planos Fibra</a>
+                <a href="#seguranca" class="hover:text-tecseg-primary-hover transition">Segurança Eletrônica</a>
+                <a href="#loja" class="hover:text-tecseg-primary-hover transition">Produtos & Redes</a>
+                <a href="#teste" class="hover:text-tecseg-primary-hover transition">Velocímetro</a>
+                <a href="#contato" class="hover:text-tecseg-primary-hover transition">Contato</a>
             </div>
 
-            <div id="carousel-nav" class="absolute bottom-6 md:bottom-10 flex space-x-3 z-20">
-                <button class="dot w-3 h-3 bg-white rounded-full opacity-50 hover:opacity-100 transition"></button>
-                <button class="dot w-3 h-3 bg-white rounded-full opacity-50 hover:opacity-100 transition"></button>
-                <button class="dot w-3 h-3 bg-white rounded-full opacity-50 hover:opacity-100 transition"></button>
-                <button class="dot w-3 h-3 bg-white rounded-full opacity-50 hover:opacity-100 transition"></button>
-                <button class="dot w-3 h-3 bg-white rounded-full opacity-50 hover:opacity-100 transition"></button>
-                <button class="dot w-3 h-3 bg-white rounded-full opacity-50 hover:opacity-100 transition"></button>
-            </div>
-        </section>
+            <!-- Botões de Ação Rápida (Desktop) -->
+            <div class="hidden md:flex items-center gap-3">
+                <a href="suporte.html" target="_blank" class="border border-gray-300 text-tecseg-dark hover:border-tecseg-dark hover:bg-gray-50 py-2 px-4 rounded-full text-xs font-bold transition flex items-center gap-1.5">
+                    <svg class="w-4 h-4 text-tecseg-primary-hover" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
+                    Suporte Remoto
+                </a>
 
-        <!--planos de internet-->
-
-        <section id="planos" class="py-20 bg-tecseg-light scroll-fade">
-            <div class="container mx-auto px-4 text-center">
-                <h2 class="text-4xl font-extrabold text-tecseg-dark mb-4 scroll-fade">Planos de Internet</h2>
-                <p class="text-lg text-gray-600 mb-16 max-w-3xl mx-auto scroll-fade delay-200">Ultravelocidade e estabilidade da Fibra Óptica para todas as suas necessidades.</p>
-
-                <div class="grid md:grid-cols-4 gap-8 max-w-8xl mx-auto">
-
-                    <div class="bg-white p-6 rounded-3xl shadow-xl hover:shadow-2xl transform hover:-translate-y-2 transition duration-500 border-t-8 border-tecseg-primary/50 scroll-fade delay-300">
-                        <h3 class="text-2xl font-bold mb-2 text-tecseg-primary">Plano Start</h3>
-                        <p class="text-gray-500 mb-4">Ideal para navegação e redes sociais.</p>
-                        <div class="my-6">
-                            <span class="text-6xl font-extrabold text-tecseg-dark">50</span>
-                            <span class="text-3xl font-bold text-gray-500">Mbps</span>
-                        </div>
-                        <p class="text-3xl font-bold text-tecseg-dark mb-8 price-alert">
-                            R$ <span class="text-5xl text-red-600 font-extrabold">80</span>,<span class="text-3xl font-bold text-red-600">00</span>/mês
-                        </p>
-                        <ul class="text-left space-y-3 mb-8 text-gray-700">
-                            <li class="flex items-center"><svg class="w-5 h-5 mr-2 text-green-500" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 14.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path></svg>Conexão segura</li>
-                            <li class="flex items-center"><svg class="w-5 h-5 mr-2 text-green-500" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 14.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path></svg>Atendimento Remoto</li>
-                        </ul>
-
-                        <button
-                                onclick="window.location.href='https://api.whatsapp.com/send?phone=5591992570548&text=SOLICITAÇÃO%20DE%20PLANO%20START%2050%20MBPS%20AGORA';"
-                                class="w-full bg-tecseg-dark text-white font-bold py-3 rounded-full hover:bg-gray-800 transition duration-300 transform hover:scale-105">
-                            Assinar Agora
-                        </button>
-                    </div>
-
-
-                    <div class="bg-yellow-50 p-6 rounded-3xl shadow-xl hover:shadow-2xl transform hover:-translate-y-2 transition duration-500 border-t-8 border-tecseg-primary/70 scroll-fade delay-400">
-                        <h3 class="text-2xl font-bold mb-2 text-tecseg-primary">Plano Turbo</h3>
-                        <p class="text-gray-500 mb-4">Ideal para navegação e downloads gráficos.</p>
-                        <div class="my-6">
-                            <span class="text-6xl font-extrabold text-tecseg-dark">100</span>
-                            <span class="text-3xl font-bold text-gray-500">Mbps</span>
-                        </div>
-                        <p class="text-3xl font-bold text-tecseg-dark mb-8 price-alert">
-                            R$ <span class="text-5xl text-red-600 font-extrabold">100</span>,<span class="text-3xl font-bold text-red-600">00</span>/mês
-                        </p>
-                        <ul class="text-left space-y-3 mb-8 text-gray-700">
-                            <li class="flex items-center"><svg class="w-5 h-5 mr-2 text-green-500" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 14.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path></svg>Conexão segura</li>
-                            <li class="flex items-center"><svg class="w-5 h-5 mr-2 text-green-500" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 14.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path></svg>Atendimento Remoto</li>
-                        </ul>
-
-                        <button
-                                onclick="window.location.href='https://api.whatsapp.com/send?phone=5591992570548&text=SOLICITAÇÃO%20DE%20PLANO%20TURBO%20100%20MBPS%20AGORA';"
-                                class="w-full bg-tecseg-dark text-white font-bold py-3 rounded-full hover:bg-gray-800 transition duration-300 transform hover:scale-105">
-                            Assinar Agora
-                        </button>
-                    </div>
-
-                    <div class="bg-tecseg-dark p-8 rounded-3xl shadow-2xl ring-4 ring-tecseg-primary transform scale-105 transition duration-500 relative scroll-fade delay-500">
-                        <span class="absolute top-0 right-0 bg-tecseg-primary text-tecseg-dark text-xs font-bold uppercase py-1 px-4 rounded-bl-lg rounded-tr-3xl">Mais Popular</span>
-                        <h3 class="text-3xl font-bold mb-2 text-white">Plano Power</h3>
-                        <p class="text-gray-400 mb-4">Perfeito para streaming e múltiplos dispositivos.</p>
-                        <div class="my-6">
-                            <span class="text-7xl font-extrabold text-tecseg-primary">200</span>
-                            <span class="text-3xl font-bold text-white">Mbps</span>
-                        </div>
-                        <p class="text-3xl font-bold text-white mb-8 price-alert">
-                            R$ <span class="text-6xl text-tecseg-primary font-extrabold">130</span>,<span class="text-3xl font-bold text-tecseg-primary">00</span>/mês
-                        </p>
-                        <ul class="text-left space-y-3 mb-8 text-tecseg-light">
-                            <li class="flex items-center"><svg class="w-6 h-6 mr-2 text-tecseg-primary" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 14.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path></svg>IP Fixo Incluso</li>
-                            <li class="flex items-center"><svg class="w-6 h-6 mr-2 text-tecseg-primary" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 14.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path></svg>Download e Upload Simétricos</li>
-                            <li class="flex items-center"><svg class="w-6 h-6 mr-2 text-tecseg-primary" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 14.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path></svg>Suporte Prioritário</li>
-                        </ul>
-
-                        <button
-                                onclick="window.location.href='https://api.whatsapp.com/send?phone=5591992570548&text=SOLICITAÇÃO%20DE%20PLANO%20POWER%20200%20MBPS%20AGORA';"
-                                class="w-full bg-tecseg-primary text-tecseg-dark font-bold py-3 rounded-full hover:bg-yellow-600 transition duration-300 transform hover:scale-105 shadow-xl">
-                            Contratar Plano
-                        </button>
-                    </div>
-
-                 <div class="bg-white p-6 rounded-3xl shadow-xl hover:shadow-2xl transform hover:-translate-y-2 transition duration-500 border-t-8 border-gray-400 scroll-fade delay-600">
-                        <h3 class="text-2xl font-bold mb-2 text-tecseg-dark">Plano UltraMax</h3>
-                        <p class="text-gray-500 mb-4">Para gamers, grandes famílias e escritórios.</p>
-                        <div class="my-6">
-                            <span class="text-6xl font-extrabold text-tecseg-dark">300 Mbps</span>
-                            <span class="text-3xl font-bold text-gray-500">+</span>
-                        </div>
-                        <p class="text-3xl font-bold text-tecseg-dark mb-8 price-alert">
-                            R$ <span class="text-5xl text-red-600 font-extrabold">150</span>,<span class="text-3xl font-bold text-red-600">50</span>/mês
-                        </p>
-                        <ul class="text-left space-y-3 mb-8 text-gray-700">
-                            <li class="flex items-center"><svg class="w-5 h-5 mr-2 text-green-500" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 14.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path></svg>Acesso a Conteúdo Exclusivo</li>
-                            <li class="flex items-center"><svg class="w-5 h-5 mr-2 text-green-500" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 14.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path></svg>Consultoria de Otimização</li>
-                            <li class="flex items-center"><svg class="w-5 h-5 mr-2 text-green-500" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 14.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path></svg>Instalação Expressa</li>
-                        </ul>
-
-                     <button
-                                onclick="window.location.href='https://api.whatsapp.com/send?phone=559199257-0548&text=SOLICITAÇÃO%20DE%20PLANO%20ULTRAMAX%20300%20MBPS%20AGORA';"
-                                class="w-full bg-tecseg-dark text-white font-bold py-3 rounded-full hover:bg-gray-800 transition duration-300 transform hover:scale-105">
-                            Assinar Agora
-                        </button>
-                    </div>
-
-                </div>
-            </div>
-        </section>
-
-        <!--segurança-->
-
-        <section id="seguranca" class="py-20 bg-white scroll-fade">
-            <div class="container mx-auto px-4 text-center">
-                <h2 class="text-4xl font-extrabold text-tecseg-dark mb-4 scroll-fade">Serviços de Segurança Eletrônica</h2>
-                <p class="text-xl font-medium text-tecseg-primary mb-16 max-w-3xl mx-auto scroll-fade delay-200">Proteção completa para sua residência e negócio. Instalação profissional, qualidade e garantia.</p>
-
-                <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8 max-w-8xl mx-auto">
-
-                    <div class="bg-tecseg-light p-8 rounded-3xl shadow-xl border-b-8 border-tecseg-dark hover:border-tecseg-primary transform hover:scale-[1.02] transition duration-300 group scroll-fade delay-300">
-                        <svg class="w-16 h-16 text-tecseg-primary mx-auto mb-6 group-hover:scale-110 transition duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 10l4.55-4.55a1 1 0 011.414 1.414L16.414 11l4.55 4.55a1 1 0 01-1.414 1.414L15 12.414l-4.55 4.55a1 1 0 01-1.414-1.414L13.586 11l-4.55-4.55a1 1 0 011.414-1.414L15 10zM12 4v2m0 12v2m-6-6H4m16 0h-2"></path></svg>
-                        <h3 class="text-xl font-bold mb-2 text-tecseg-dark">Sistema CFTV</h3>
-                        <p class="text-sm text-gray-600">Instalação e manutenção de câmeras de segurança de alta resolução.</p>
-                    </div>
-
-                    <div class="bg-tecseg-light p-8 rounded-3xl shadow-xl border-b-8 border-tecseg-dark hover:border-tecseg-primary transform hover:scale-[1.02] transition duration-300 group scroll-fade delay-400">
-                        <svg class="w-16 h-16 text-tecseg-primary mx-auto mb-6 group-hover:scale-110 transition duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
-                        <h3 class="text-xl font-bold mb-2 text-tecseg-dark">Instalação de Alarmes</h3>
-                        <p class="text-sm text-gray-600">Sistemas de alarme residenciais e comerciais com sensores de última geração.</p>
-                    </div>
-
-                    <div class="bg-tecseg-light p-8 rounded-3xl shadow-xl border-b-8 border-tecseg-dark hover:border-tecseg-primary transform hover:scale-[1.02] transition duration-300 group scroll-fade delay-500">
-                        <svg class="w-16 h-16 text-tecseg-primary mx-auto mb-6 group-hover:scale-110 transition duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
-                        <h3 class="text-xl font-bold mb-2 text-tecseg-dark">Cerca Elétrica</h3>
-                        <p class="text-sm text-gray-600">Instalação de cercas elétricas perimetrais com total segurança e certificação.</p>
-                    </div>
-
-                    <div class="bg-tecseg-light p-8 rounded-3xl shadow-xl border-b-8 border-tecseg-dark hover:border-tecseg-primary transform hover:scale-[1.02] transition duration-300 group scroll-fade delay-600">
-                        <svg class="w-16 h-16 text-tecseg-primary mx-auto mb-6 group-hover:scale-110 transition duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path></svg>
-                        <h3 class="text-xl font-bold mb-2 text-tecseg-dark">Automação de Portões</h3>
-                        <p class="text-sm text-gray-600">Praticidade e segurança com automação para portões deslizantes, basculantes e pivotantes.</p>
-                    </div>
-
-                </div>
-
-                <a href="https://wa.me/5591992570548?text=SOLICITAÇÃO%20DE%20ORÇAMENTO%20AGORA" target="_blank" class="mt-16 inline-block bg-tecseg-primary text-tecseg-dark font-bold py-4 px-10 rounded-full shadow-2xl hover:bg-yellow-600 transform hover:scale-105 transition duration-300 text-lg scroll-fade delay-700">Solicitar Orçamento de Segurança <span class="ml-2 inline-block transition-transform group-hover:translate-x-1">→</span></a>
-            </div>
-        </section>
-
-        <!--teste de cocnexão-->
-
-        <section id="teste" class="py-20 bg-tecseg-dark text-white scroll-fade">
-            <div class="container mx-auto px-4 text-center">
-                <h2 class="text-4xl font-extrabold mb-4 text-tecseg-primary scroll-fade">Teste AGORA a sua Conexão</h2>
-                <p class="text-lg text-gray-400 mb-12 max-w-2xl mx-auto scroll-fade delay-200">Mede a velocidade de download e upload do seu link atual com o mundo.</p>
-
-                <div class="relative w-80 h-40 mx-auto mb-8">
-                    <div class="absolute inset-x-0 bottom-0 h-40 rounded-t-[100%] bg-gray-700/50 shadow-inner"></div>
-
-                    <div id="speed-dial" class="absolute left-1/2 bottom-0 w-1 h-20 origin-bottom-center z-10" style="transform: rotate(-135deg);">
-                        <div class="w-full h-full bg-red-500 rounded-full shadow-xl"></div>
-                        <div class="absolute bottom-0 left-1/2 transform -translate-x-1/2 w-4 h-4 bg-white rounded-full border-2 border-red-500"></div>
-                    </div>
-
-                    <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 z-20">
-                        <p id="current-speed-text" class="text-5xl font-extrabold text-white">0</p>
-                        <p class="text-lg font-medium text-tecseg-primary">Mbps</p>
-                    </div>
-
-                    <div class="absolute inset-x-0 bottom-0 flex justify-between px-2 text-xs font-bold text-gray-400">
-                        <span>0</span>
-                        <span>250</span>
-                        <span>500</span>
-                    </div>
-                </div>
-
-                <div id="test-results" class="bg-tecseg-dark p-6 rounded-xl border border-gray-700 shadow-xl max-w-md mx-auto hidden">
-                    <p class="text-xl font-bold text-tecseg-primary mb-2">Resultado do Teste</p>
-                    <div class="flex justify-between items-center mb-2">
-                        <span class="text-gray-400 flex items-center"><svg class="w-5 h-5 mr-1 text-green-400" fill="currentColor" viewBox="0 0 20 20"><path d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg> Download:</span>
-                        <span id="download-result" class="text-white text-2xl font-bold">...</span>
-                    </div>
-                    <div class="flex justify-between items-center">
-                        <span class="text-gray-400 flex items-center"><svg class="w-5 h-5 mr-1 text-blue-400 transform rotate-180" fill="currentColor" viewBox="0 0 20 20"><path d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg> Upload:</span>
-                        <span id="upload-result" class="text-white text-2xl font-bold">...</span>
-                    </div>
-                </div>
-
-                <button id="start-test-button" class="mt-8 bg-tecseg-primary text-tecseg-dark font-bold py-4 px-12 rounded-full shadow-2xl hover:bg-yellow-600 transition duration-300 transform hover:scale-105 animate-pulseYellow text-lg">
-                    Iniciar Teste
+                <button type="button" data-open-form="Atendimento Geral / WhatsApp" class="bg-tecseg-primary hover:bg-tecseg-primary-hover text-tecseg-dark py-2 px-5 rounded-full text-xs font-extrabold shadow-sm hover:shadow transition flex items-center gap-1.5">
+                    <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12.04 2C7.26 2 3.32 5.94 3.32 10.72c0 2.21.78 4.31 2.22 5.92L4 20l4.3-1.12c1.55.88 3.3 1.34 5.06 1.34C16.82 20.22 20.76 16.28 20.76 11.5c0-4.78-3.94-8.72-8.72-8.72zm.04 15.34c-1.63 0-3.15-.43-4.48-1.2l-.32-.19-3.32.87.89-3.26-.2-.33c-.77-1.28-1.17-2.73-1.17-4.27 0-3.9 3.17-7.07 7.07-7.07 3.9 0 7.07 3.17 7.07 7.07 0 3.9-3.17 7.07-7.07 7.07z"/></svg>
+                    WhatsApp
                 </button>
-
             </div>
-        </section>
 
-        <!--contatos-->
+            <!-- Botão Menu Mobile -->
+            <button id="menu-button" aria-label="Abrir menu" class="lg:hidden p-2 rounded-lg text-tecseg-dark hover:bg-gray-100 focus:outline-none">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+            </button>
+        </nav>
 
-        <section id="contato" class="py-16 bg-white scroll-fade">
-            <div class="container mx-auto px-4 grid md:grid-cols-2">
+        <!-- Barra de Progresso de Rolagem -->
+        <div class="w-full h-0.5 bg-gray-100">
+            <div id="scroll-progress" class="h-full bg-tecseg-primary"></div>
+        </div>
 
-                <div class="md:col-span-1 text-left">
-                    <h3 class="text-2xl font-bold text-tecseg-dark mb-4 border-b pb-2 border-tecseg-primary">Contato Rápido</h3>
-                    <p class="text-gray-600 mb-4">Estamos prontos para te atender. Fale conosco pelos canais abaixo:</p>
-                    <div class="space-y-3">
-                        <div class="flex items-center">
-                            <svg class="w-6 h-6 mr-3 text-tecseg-primary" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"></path></svg>
-                            <span class="text-gray-700">tecsegvigia@hotmail.com</span>
-                        </div>
-                        <div class="flex items-center">
-                            <svg class="w-6 h-6 mr-3 text-tecseg-primary" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M6.62 10.79c1.44 2.83 3.76 5.15 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.12.35.03.75-.24 1.02l-2.2 2.2z"></path></svg>
-                            <span class="text-gray-700">(91) 98082-4195 (WhatsApp)</span>
-                        </div>
-                        <div class="flex items-center">
-                            <svg class="w-6 h-6 mr-3 text-tecseg-primary" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M6.62 10.79c1.44 2.83 3.76 5.15 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.12.35.03.75-.24 1.02l-2.2 2.2z"></path></svg>
-                            <span class="text-gray-700">(91) 992570548 (Fixo)</span>
-                        </div>
-                        <div class="flex items-center">
-                            <svg class="w-6 h-6 mr-3 text-tecseg-primary" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 2c-4.97 0-9 4.03-9 9 0 4.17 2.84 7.67 6.64 8.79-.58-.87-.94-1.93-.94-3.79 0-2.31 1.9-4.2 4.2-4.2s4.2 1.9 4.2 4.2c0 1.86-.36 2.92-.94 3.79 3.8 1.12 6.64-2.28 6.64-8.79 0-4.97-4.03-9-9-9zm0 18c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5z"/></svg>
-                            <span class="text-gray-700">Atendimento: Seg a Sex, 8h às 18h</span>
+        <!-- Menu Dropdown Mobile -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-white border-t border-gray-100 shadow-xl px-4 pt-2 pb-5 space-y-1">
+            <a href="#inicio" class="mobile-link block py-2.5 px-3 rounded-lg font-medium hover:bg-gray-50">Início</a>
+            <a href="#planos" class="mobile-link block py-2.5 px-3 rounded-lg font-medium hover:bg-gray-50">Planos de Internet</a>
+            <a href="#seguranca" class="mobile-link block py-2.5 px-3 rounded-lg font-medium hover:bg-gray-50">Segurança Eletrônica</a>
+            <a href="#loja" class="mobile-link block py-2.5 px-3 rounded-lg font-medium hover:bg-gray-50">Produtos & Redes</a>
+            <a href="#teste" class="mobile-link block py-2.5 px-3 rounded-lg font-medium hover:bg-gray-50">Teste de Conexão</a>
+            <a href="#contato" class="mobile-link block py-2.5 px-3 rounded-lg font-medium hover:bg-gray-50">Contato e Loja Física</a>
+            <div class="pt-3 grid grid-cols-2 gap-2">
+                <a href="suporte.html" target="_blank" class="text-center border border-gray-300 py-2.5 rounded-lg text-xs font-bold text-tecseg-dark">Suporte Remoto</a>
+                <button type="button" data-open-form="Atendimento Geral / WhatsApp" class="text-center bg-tecseg-primary py-2.5 rounded-lg text-xs font-extrabold text-tecseg-dark">Chamar no WhatsApp</button>
+            </div>
+        </div>
+    </header>
+
+    <main class="pt-16">
+
+        <!-- 1. HERO CAROUSEL TECNOLÓGICO -->
+        <section id="inicio" class="relative bg-tecseg-darker h-[72vh] md:h-[82vh] min-h-[460px] flex items-center overflow-hidden">
+            <div id="carousel" class="w-full h-full relative">
+
+                <!-- Slide 1: Fibra Óptica -->
+                <div class="slide absolute inset-0 w-full h-full opacity-100 z-10 transition-opacity duration-700">
+                    <img src="https://wallpapers.com/images/hd/thorough-communication-1kjuf3058jdxsxx8.jpg" alt="Internet Fibra Óptica TECSEG" class="absolute inset-0 w-full h-full object-cover opacity-35 pointer-events-none">
+                    <div class="absolute inset-0 bg-gradient-to-r from-tecseg-darker via-tecseg-darker/85 to-transparent pointer-events-none"></div>
+                    <div class="absolute inset-0 tech-grid-bg tech-glow pointer-events-none"></div>
+                    <div class="relative z-20 w-full h-full flex items-center">
+                        <div class="container mx-auto px-6 sm:px-12 lg:px-16">
+                            <span class="slide-enter-left delay-1 inline-flex items-center gap-2 w-fit bg-tecseg-primary/15 border border-tecseg-primary/60 text-tecseg-primary text-xs font-bold uppercase tracking-wider px-3.5 py-1.5 rounded-full mb-4 backdrop-blur-sm">
+                                <span class="w-2 h-2 rounded-full bg-tecseg-primary animate-ping"></span>
+                                100% Fibra Óptica em Vigia - PA
+                            </span>
+                            <h1 class="slide-enter-left delay-2 font-display text-3xl sm:text-5xl md:text-6xl font-extrabold text-white max-w-2xl leading-tight mb-4 drop-shadow">
+                                Conexão ultrarrápida que <span class="text-tecseg-primary">transforma</span> o seu dia.
+                            </h1>
+                            <p class="slide-enter-right delay-3 text-base sm:text-lg text-gray-200 max-w-xl mb-8 leading-relaxed">
+                                Estabilidade máxima para trabalhar, jogar online e assistir em 4K sem travamentos, com suporte local que realmente resolve.
+                            </p>
+                            <div class="slide-enter-up delay-4 flex flex-wrap gap-4">
+                                <a href="#planos" class="bg-tecseg-primary hover:bg-tecseg-primary-hover text-tecseg-dark font-extrabold py-3.5 px-8 rounded-full shadow-lg shadow-amber-500/20 transform hover:-translate-y-0.5 transition">
+                                    Conhecer Planos
+                                </a>
+                                <button type="button" data-open-form="Consulta de Viabilidade de Fibra Óptica" class="border-2 border-white/80 text-white hover:bg-white hover:text-tecseg-dark font-bold py-3.5 px-8 rounded-full backdrop-blur-sm transition">
+                                    Consultar Viabilidade
+                                </button>
+                            </div>
                         </div>
                     </div>
                 </div>
 
-                <div class="md:col-span-1 text-left">
-                    <h3 class="text-2xl font-bold text-tecseg-dark mb-4 border-b pb-2 border-tecseg-primary">Onde Estamos</h3>
-                    <div class="w-full h-80 bg-gray-200 rounded-xl shadow-inner flex items-center justify-center overflow-hidden border-2 border-gray-300">
-                        <iframe
-                                src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d456.46635022699405!2d-48.14457897155419!3d-0.8560041169963968!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x92a6815db5d8ff6b%3A0x8a8ea7d4979edfa1!2sTECSEG%20TELECOM!5e1!3m2!1spt-BR!2sbr!4v1764182159910!5m2!1spt-BR!2sbr"
-                                class="w-full h-full"
-                                style="border:0;"
-                                allowfullscreen=""
-                                loading="lazy"
-                                referrerpolicy="no-referrer-when-downgrade">
-                        </iframe>
-                     </div>
+                <!-- Slide 2: Segurança Eletrônica -->
+                <div class="slide absolute inset-0 w-full h-full opacity-0 pointer-events-none transition-opacity duration-700">
+                    <img src="https://guiadecftv.com/wp-content/uploads/2025/08/voltagem-cerca-eletrica.png.webp" alt="Segurança Eletrônica TECSEG" class="absolute inset-0 w-full h-full object-cover opacity-35 pointer-events-none">
+                    <div class="absolute inset-0 bg-gradient-to-r from-tecseg-darker via-tecseg-darker/85 to-transparent pointer-events-none"></div>
+                    <div class="absolute inset-0 tech-grid-bg tech-glow pointer-events-none"></div>
+                    <div class="relative z-20 w-full h-full flex items-center">
+                        <div class="container mx-auto px-6 sm:px-12 lg:px-16">
+                            <span class="slide-enter-right delay-1 inline-flex items-center gap-2 w-fit bg-tecseg-primary/15 border border-tecseg-primary/60 text-tecseg-primary text-xs font-bold uppercase tracking-wider px-3.5 py-1.5 rounded-full mb-4 backdrop-blur-sm">
+                                <span class="w-2 h-2 rounded-full bg-tecseg-primary animate-ping"></span>
+                                Proteção Patrimonial
+                            </span>
+                            <h2 class="slide-enter-left delay-2 font-display text-3xl sm:text-5xl md:text-6xl font-extrabold text-white max-w-2xl leading-tight mb-4 drop-shadow">
+                                Segurança Eletrônica <span class="text-tecseg-primary">de ponta</span> para sua casa ou empresa.
+                            </h2>
+                            <p class="slide-enter-right delay-3 text-base sm:text-lg text-gray-200 max-w-xl mb-8 leading-relaxed">
+                                Instalação e manutenção de Câmeras CFTV HD/IP, Cercas Elétricas, Alarmes Inteligentes e Automação de Portões com acesso direto pelo celular.
+                            </p>
+                            <div class="slide-enter-up delay-4 flex flex-wrap gap-4">
+                                <button type="button" data-open-form="Orçamento de Segurança Eletrônica" class="bg-tecseg-primary hover:bg-tecseg-primary-hover text-tecseg-dark font-extrabold py-3.5 px-8 rounded-full shadow-lg shadow-amber-500/20 transition">
+                                    Solicitar Orçamento
+                                </button>
+                                <a href="#seguranca" class="border-2 border-white/80 text-white hover:bg-white hover:text-tecseg-dark font-bold py-3.5 px-8 rounded-full backdrop-blur-sm transition">
+                                    Ver Soluções
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Slide 3: Loja Física e Equipamentos -->
+                <div class="slide absolute inset-0 w-full h-full opacity-0 pointer-events-none transition-opacity duration-700">
+                    <img src="https://backend.intelbras.com/sites/default/files/2021-12/banner.jpg" alt="Equipamentos de Rede e Elétrica" class="absolute inset-0 w-full h-full object-cover opacity-35 pointer-events-none">
+                    <div class="absolute inset-0 bg-gradient-to-r from-tecseg-darker via-tecseg-darker/85 to-transparent pointer-events-none"></div>
+                    <div class="absolute inset-0 tech-grid-bg tech-glow pointer-events-none"></div>
+                    <div class="relative z-20 w-full h-full flex items-center">
+                        <div class="container mx-auto px-6 sm:px-12 lg:px-16">
+                            <span class="slide-enter-left delay-1 inline-flex items-center gap-2 w-fit bg-tecseg-primary/15 border border-tecseg-primary/60 text-tecseg-primary text-xs font-bold uppercase tracking-wider px-3.5 py-1.5 rounded-full mb-4 backdrop-blur-sm">
+                                <span class="w-2 h-2 rounded-full bg-tecseg-primary animate-ping"></span>
+                                Loja Física no Centro de Vigia
+                            </span>
+                            <h2 class="slide-enter-right delay-2 font-display text-3xl sm:text-5xl md:text-6xl font-extrabold text-white max-w-2xl leading-tight mb-4 drop-shadow">
+                                Tudo em Redes, <span class="text-tecseg-primary">CFTV e Elétrica</span> à pronta entrega.
+                            </h2>
+                            <p class="slide-enter-left delay-3 text-base sm:text-lg text-gray-200 max-w-xl mb-8 leading-relaxed">
+                                Roteadores Wi-Fi, switches, cabos de rede, fontes, baterias, tomadas e acessórios para automação com garantia e procedência.
+                            </p>
+                            <div class="slide-enter-up delay-4 flex flex-wrap gap-4">
+                                <a href="#loja" class="bg-tecseg-primary hover:bg-tecseg-primary-hover text-tecseg-dark font-extrabold py-3.5 px-8 rounded-full shadow-lg shadow-amber-500/20 transition">
+                                    Ver Produtos
+                                </a>
+                                <a href="#contato" class="border-2 border-white/80 text-white hover:bg-white hover:text-tecseg-dark font-bold py-3.5 px-8 rounded-full backdrop-blur-sm transition">
+                                    Onde Estamos
+                                </a>
+                            </div>
+                        </div>
+                    </div>
                 </div>
 
             </div>
+
+            <!-- Controles Laterais do Carrossel -->
+            <button id="prev-slide" aria-label="Slide anterior" class="hidden sm:flex absolute left-4 z-30 w-11 h-11 rounded-full bg-white/10 hover:bg-tecseg-primary text-white hover:text-tecseg-dark items-center justify-center backdrop-blur-sm border border-white/15 transition">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path></svg>
+            </button>
+            <button id="next-slide" aria-label="Próximo slide" class="hidden sm:flex absolute right-4 z-30 w-11 h-11 rounded-full bg-white/10 hover:bg-tecseg-primary text-white hover:text-tecseg-dark items-center justify-center backdrop-blur-sm border border-white/15 transition">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+            </button>
+
+            <!-- Indicadores (Dots) -->
+            <div id="carousel-nav" class="absolute bottom-6 left-1/2 -translate-x-1/2 flex space-x-2.5 z-30">
+                <button class="dot w-8 h-2 rounded-full bg-tecseg-primary transition-all"></button>
+                <button class="dot w-2.5 h-2 rounded-full bg-white/50 hover:bg-white transition-all"></button>
+                <button class="dot w-2.5 h-2 rounded-full bg-white/50 hover:bg-white transition-all"></button>
+            </div>
+
+            <!-- Barra de Progresso do Slide -->
+            <div class="absolute bottom-0 inset-x-0 h-1 bg-white/10 z-30">
+                <div id="slide-progress-bar" class="h-full bg-tecseg-primary"></div>
+            </div>
         </section>
 
-        <!-- Footer -->
-    <footer class="bg-tecseg-dark text-white py-8">
-        <div class="container mx-auto px-4 text-center">
-            <p class="text-sm">&copy; 2025 TECSEG TECNOLOGIAS. Todos os direitos reservados.</p>
-            <p class="text-xs text-gray-500 mt-2">Desenvolvido por <strong>Back Informática- Soluções T.I</strong> - fone - 91-983252639</p>
-        </div>
-    </footer>
+        <!-- BARRA DE DIFERENCIAIS RÁPIDOS -->
+        <section class="bg-tecseg-dark text-white border-t border-gray-800">
+            <div class="container mx-auto px-4 lg:px-8 py-6 grid grid-cols-2 lg:grid-cols-4 gap-6 text-sm">
+                <div class="reveal flex items-center gap-3" data-anim="up" style="transition-delay: 0ms;">
+                    <div class="w-10 h-10 rounded-lg bg-tecseg-primary/15 text-tecseg-primary flex items-center justify-center flex-shrink-0">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+                    </div>
+                    <div>
+                        <p class="font-bold">100% Fibra Óptica</p>
+                        <p class="text-xs text-gray-400">Baixa latência e estabilidade</p>
+                    </div>
+                </div>
+                <div class="reveal flex items-center gap-3" data-anim="up" style="transition-delay: 90ms;">
+                    <div class="w-10 h-10 rounded-lg bg-tecseg-primary/15 text-tecseg-primary flex items-center justify-center flex-shrink-0">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18.364 5.636l-3.536 3.536m0 5.656l3.536 3.536M9.172 9.172L5.636 5.636m3.536 9.192l-3.536 3.536M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-5 0a4 4 0 11-8 0 4 4 0 018 0z"></path></svg>
+                    </div>
+                    <div>
+                        <p class="font-bold">Suporte Local Ágil</p>
+                        <p class="text-xs text-gray-400">Equipe técnica em Vigia - PA</p>
+                    </div>
+                </div>
+                <div class="reveal flex items-center gap-3" data-anim="up" style="transition-delay: 180ms;">
+                    <div class="w-10 h-10 rounded-lg bg-tecseg-primary/15 text-tecseg-primary flex items-center justify-center flex-shrink-0">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path></svg>
+                    </div>
+                    <div>
+                        <p class="font-bold">Segurança Garantida</p>
+                        <p class="text-xs text-gray-400">Projetos CFTV e Alarmes</p>
+                    </div>
+                </div>
+                <div class="reveal flex items-center gap-3" data-anim="up" style="transition-delay: 270ms;">
+                    <div class="w-10 h-10 rounded-lg bg-tecseg-primary/15 text-tecseg-primary flex items-center justify-center flex-shrink-0">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path></svg>
+                    </div>
+                    <div>
+                        <p class="font-bold">Loja Física</p>
+                        <p class="text-xs text-gray-400">Rua do Solimão, Loja 02</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. PLANOS DE INTERNET -->
+        <section id="planos" class="py-20 bg-tecseg-light">
+            <div class="container mx-auto px-4 lg:px-8">
+                <div class="text-center max-w-3xl mx-auto mb-14 reveal" data-anim="up">
+                    <span class="text-xs font-extrabold uppercase tracking-widest text-tecseg-primary-hover">Ultravelocidade</span>
+                    <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-tecseg-dark mt-2 mb-3">Planos de Internet Fibra</h2>
+                    <p class="text-gray-600">Escolha a velocidade ideal para sua casa ou empresa. Sem franquia de dados e com atendimento humanizado.</p>
+                </div>
+
+                <!-- Grid de Planos -->
+                <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-7 items-stretch">
+
+                    <!-- Plano 50 Mbps -->
+                    <div class="reveal plan-card-light bg-white rounded-2xl p-7 shadow-md border border-gray-100 flex flex-col justify-between" data-anim="left" style="transition-delay: 0ms;">
+                        <div>
+                            <span class="text-xs font-bold uppercase tracking-wider text-gray-400">Essencial</span>
+                            <h3 class="font-display text-xl font-bold text-tecseg-dark mt-1">Plano Básico</h3>
+                            <p class="text-xs text-gray-500 mt-1">Ideal para navegação diária e redes sociais.</p>
+
+                            <div class="my-6 pb-6 border-b border-gray-100">
+                                <div class="plan-speed flex items-baseline gap-1">
+                                    <span class="font-display text-5xl font-extrabold text-tecseg-dark">50</span>
+                                    <span class="text-lg font-bold text-gray-500">Mbps</span>
+                                </div>
+                                <div class="plan-price mt-3 flex items-baseline">
+                                    <span class="text-sm font-semibold text-gray-500 mr-1">R$</span>
+                                    <span class="font-display text-3xl font-extrabold text-tecseg-dark">80,00</span>
+                                    <span class="text-xs text-gray-500 ml-1">/mês</span>
+                                </div>
+                            </div>
+
+                            <ul class="space-y-3 text-sm text-gray-600 mb-8">
+                                <li class="flex items-center gap-2.5">
+                                    <svg class="w-5 h-5 text-green-500 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path></svg>
+                                    100% Fibra Óptica
+                                </li>
+                                <li class="flex items-center gap-2.5">
+                                    <svg class="w-5 h-5 text-green-500 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path></svg>
+                                    Conexão segura e ilimitada
+                                </li>
+                                <li class="flex items-center gap-2.5">
+                                    <svg class="w-5 h-5 text-green-500 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path></svg>
+                                    Atendimento Remoto e Local
+                                </li>
+                            </ul>
+                        </div>
+
+                        <button type="button" data-open-form="Plano Básico 50 Mbps (R$ 80,00/mês)" class="w-full text-center bg-tecseg-dark hover:bg-tecseg-primary hover:text-tecseg-dark text-white font-bold py-3.5 rounded-xl transition-colors duration-300">
+                            Assinar 50 Mbps
+                        </button>
+                    </div>
+
+                    <!-- Plano 100 Mbps -->
+                    <div class="reveal plan-card-light bg-white rounded-2xl p-7 shadow-md border border-gray-100 flex flex-col justify-between" data-anim="up" style="transition-delay: 100ms;">
+                        <div>
+                            <span class="text-xs font-bold uppercase tracking-wider text-tecseg-primary-hover">Intermediário</span>
+                            <h3 class="font-display text-xl font-bold text-tecseg-dark mt-1">Plano Médio</h3>
+                            <p class="text-xs text-gray-500 mt-1">Ótimo para estudos, vídeos e downloads.</p>
+
+                            <div class="my-6 pb-6 border-b border-gray-100">
+                                <div class="plan-speed flex items-baseline gap-1">
+                                    <span class="font-display text-5xl font-extrabold text-tecseg-dark">100</span>
+                                    <span class="text-lg font-bold text-gray-500">Mbps</span>
+                                </div>
+                                <div class="plan-price mt-3 flex items-baseline">
+                                    <span class="text-sm font-semibold text-gray-500 mr-1">R$</span>
+                                    <span class="font-display text-3xl font-extrabold text-tecseg-dark">100,00</span>
+                                    <span class="text-xs text-gray-500 ml-1">/mês</span>
+                                </div>
+                            </div>
+
+                            <ul class="space-y-3 text-sm text-gray-600 mb-8">
+                                <li class="flex items-center gap-2.5">
+                                    <svg class="w-5 h-5 text-green-500 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path></svg>
+                                    100% Fibra Óptica
+                                </li>
+                                <li class="flex items-center gap-2.5">
+                                    <svg class="w-5 h-5 text-green-500 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path></svg>
+                                    Ideal para múltiplos celulares
+                                </li>
+                                <li class="flex items-center gap-2.5">
+                                    <svg class="w-5 h-5 text-green-500 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path></svg>
+                                    Suporte Remoto Rápido
+                                </li>
+                            </ul>
+                        </div>
+
+                        <button type="button" data-open-form="Plano Médio 100 Mbps (R$ 100,00/mês)" class="w-full text-center bg-tecseg-dark hover:bg-tecseg-primary hover:text-tecseg-dark text-white font-bold py-3.5 rounded-xl transition-colors duration-300">
+                            Assinar 100 Mbps
+                        </button>
+                    </div>
+
+                    <!-- Plano 200 Mbps (MAIS POPULAR) -->
+                    <div class="reveal plan-card-featured bg-tecseg-dark text-white rounded-2xl p-7 shadow-2xl border-2 border-tecseg-primary relative flex flex-col justify-between lg:-translate-y-3" data-anim="zoom" style="transition-delay: 200ms;">
+                        <span class="absolute -top-3.5 left-1/2 -translate-x-1/2 bg-tecseg-primary text-tecseg-dark text-xs font-extrabold uppercase tracking-wider px-4 py-1 rounded-full shadow">
+                            Mais Escolhido
+                        </span>
+                        <div>
+                            <span class="text-xs font-bold uppercase tracking-wider text-tecseg-primary">Alta Performance</span>
+                            <h3 class="font-display text-2xl font-bold text-white mt-1">Plano Turbo</h3>
+                            <p class="text-xs text-gray-400 mt-1">Perfeito para streaming 4K, home office e toda a família.</p>
+
+                            <div class="my-6 pb-6 border-b border-gray-800">
+                                <div class="flex items-baseline gap-1">
+                                    <span class="font-display text-6xl font-extrabold text-tecseg-primary">200</span>
+                                    <span class="text-xl font-bold text-white">Mbps</span>
+                                </div>
+                                <div class="mt-3 flex items-baseline">
+                                    <span class="text-sm font-semibold text-gray-400 mr-1">R$</span>
+                                    <span class="font-display text-3xl font-extrabold text-white">130,00</span>
+                                    <span class="text-xs text-gray-400 ml-1">/mês</span>
+                                </div>
+                            </div>
+
+                            <ul class="space-y-3 text-sm text-gray-200 mb-8">
+                                <li class="flex items-center gap-2.5">
+                                    <svg class="w-5 h-5 text-tecseg-primary flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path></svg>
+                                    IP Fixo Incluso
+                                </li>
+                                <li class="flex items-center gap-2.5">
+                                    <svg class="w-5 h-5 text-tecseg-primary flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path></svg>
+                                    Download e Upload Simétricos
+                                </li>
+                                <li class="flex items-center gap-2.5">
+                                    <svg class="w-5 h-5 text-tecseg-primary flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path></svg>
+                                    Suporte Técnico Prioritário
+                                </li>
+                            </ul>
+                        </div>
+
+                        <button type="button" data-open-form="Plano Turbo 200 Mbps (R$ 130,00/mês)" class="w-full text-center bg-tecseg-primary hover:bg-tecseg-primary-hover text-tecseg-dark font-extrabold py-3.5 rounded-xl shadow-lg hover:shadow-amber-500/30 transition">
+                            Contratar 200 Mbps
+                        </button>
+                    </div>
+
+                    <!-- Plano 300 Mbps+ (ULTRA) -->
+                    <div class="reveal plan-card-light bg-white rounded-2xl p-7 shadow-md border border-gray-100 flex flex-col justify-between" data-anim="right" style="transition-delay: 300ms;">
+                        <div>
+                            <span class="text-xs font-bold uppercase tracking-wider text-gray-400">Máxima Velocidade</span>
+                            <h3 class="font-display text-xl font-bold text-tecseg-dark mt-1">Plano ULTRA</h3>
+                            <p class="text-xs text-gray-500 mt-1">Para gamers exigentes, escritórios e empresas.</p>
+
+                            <div class="my-6 pb-6 border-b border-gray-100">
+                                <div class="plan-speed flex items-baseline gap-1">
+                                    <span class="font-display text-5xl font-extrabold text-tecseg-dark">300</span>
+                                    <span class="text-lg font-bold text-gray-500">Mbps+</span>
+                                </div>
+                                <div class="plan-price mt-3 flex items-baseline">
+                                    <span class="text-sm font-semibold text-gray-500 mr-1">R$</span>
+                                    <span class="font-display text-3xl font-extrabold text-tecseg-dark">150,50</span>
+                                    <span class="text-xs text-gray-500 ml-1">/mês</span>
+                                </div>
+                            </div>
+
+                            <ul class="space-y-3 text-sm text-gray-600 mb-8">
+                                <li class="flex items-center gap-2.5">
+                                    <svg class="w-5 h-5 text-green-500 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path></svg>
+                                    Instalação Expressa
+                                </li>
+                                <li class="flex items-center gap-2.5">
+                                    <svg class="w-5 h-5 text-green-500 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path></svg>
+                                    Consultoria de Otimização Wi-Fi
+                                </li>
+                                <li class="flex items-center gap-2.5">
+                                    <svg class="w-5 h-5 text-green-500 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path></svg>
+                                    Acesso a Conteúdo Exclusivo
+                                </li>
+                            </ul>
+                        </div>
+
+                        <button type="button" data-open-form="Plano ULTRA 300 Mbps+ (R$ 150,50/mês)" class="w-full text-center bg-tecseg-dark hover:bg-tecseg-primary hover:text-tecseg-dark text-white font-bold py-3.5 rounded-xl transition-colors duration-300">
+                            Assinar ULTRA
+                        </button>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. SEGURANÇA ELETRÔNICA -->
+        <section id="seguranca" class="py-20 bg-white">
+            <div class="container mx-auto px-4 lg:px-8">
+                <div class="text-center max-w-3xl mx-auto mb-14 reveal" data-anim="up">
+                    <span class="text-xs font-extrabold uppercase tracking-widest text-tecseg-primary-hover">Proteção 24 Horas</span>
+                    <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-tecseg-dark mt-2 mb-3">Segurança Eletrônica</h2>
+                    <p class="text-gray-600">Projetos completos para residências, comércios e empresas em Vigia e região. Instalação limpa, equipamentos certificados e garantia.</p>
+                </div>
+
+                <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <!-- Card 1 -->
+                    <div class="reveal group bg-tecseg-light hover:bg-tecseg-dark p-7 rounded-2xl border border-gray-100 transition-all duration-300" data-anim="left" style="transition-delay: 0ms;">
+                        <div class="w-14 h-14 rounded-xl bg-tecseg-primary/20 text-tecseg-primary-hover group-hover:bg-tecseg-primary group-hover:text-tecseg-dark flex items-center justify-center mb-5 transition">
+                            <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg>
+                        </div>
+                        <h3 class="font-display text-lg font-bold text-tecseg-dark group-hover:text-white mb-2">Câmeras CFTV HD/IP</h3>
+                        <p class="text-sm text-gray-600 group-hover:text-gray-300">Monitore sua casa ou empresa em tempo real direto pelo smartphone, com visão noturna e gravação em nuvem ou DVR.</p>
+                    </div>
+
+                    <!-- Card 2 -->
+                    <div class="reveal group bg-tecseg-light hover:bg-tecseg-dark p-7 rounded-2xl border border-gray-100 transition-all duration-300" data-anim="up" style="transition-delay: 100ms;">
+                        <div class="w-14 h-14 rounded-xl bg-tecseg-primary/20 text-tecseg-primary-hover group-hover:bg-tecseg-primary group-hover:text-tecseg-dark flex items-center justify-center mb-5 transition">
+                            <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"></path></svg>
+                        </div>
+                        <h3 class="font-display text-lg font-bold text-tecseg-dark group-hover:text-white mb-2">Centrais de Alarme</h3>
+                        <p class="text-sm text-gray-600 group-hover:text-gray-300">Sensores de presença e abertura de alta precisão com disparo sonoro e alertas instantâneos no seu celular.</p>
+                    </div>
+
+                    <!-- Card 3 -->
+                    <div class="reveal group bg-tecseg-light hover:bg-tecseg-dark p-7 rounded-2xl border border-gray-100 transition-all duration-300" data-anim="up" style="transition-delay: 200ms;">
+                        <div class="w-14 h-14 rounded-xl bg-tecseg-primary/20 text-tecseg-primary-hover group-hover:bg-tecseg-primary group-hover:text-tecseg-dark flex items-center justify-center mb-5 transition">
+                            <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+                        </div>
+                        <h3 class="font-display text-lg font-bold text-tecseg-dark group-hover:text-white mb-2">Cerca Elétrica</h3>
+                        <p class="text-sm text-gray-600 group-hover:text-gray-300">Proteção perimetral robusta instalada dentro das normas de segurança, com central de choque e bateria de backup.</p>
+                    </div>
+
+                    <!-- Card 4 -->
+                    <div class="reveal group bg-tecseg-light hover:bg-tecseg-dark p-7 rounded-2xl border border-gray-100 transition-all duration-300" data-anim="right" style="transition-delay: 300ms;">
+                        <div class="w-14 h-14 rounded-xl bg-tecseg-primary/20 text-tecseg-primary-hover group-hover:bg-tecseg-primary group-hover:text-tecseg-dark flex items-center justify-center mb-5 transition">
+                            <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path></svg>
+                        </div>
+                        <h3 class="font-display text-lg font-bold text-tecseg-dark group-hover:text-white mb-2">Automação de Portões</h3>
+                        <p class="text-sm text-gray-600 group-hover:text-gray-300">Motores rápidos e silenciosos para portões deslizantes, basculantes e pivotantes, além de fechaduras eletrônicas.</p>
+                    </div>
+                </div>
+
+                <div class="text-center mt-12 reveal" data-anim="zoom" style="transition-delay: 150ms;">
+                    <button type="button" data-open-form="Orçamento de Segurança Eletrônica (CFTV / Alarme / Cerca / Portão)" class="inline-flex items-center gap-2 bg-tecseg-primary hover:bg-tecseg-primary-hover text-tecseg-dark font-extrabold py-4 px-8 rounded-full shadow-lg transition">
+                        Solicitar Orçamento Sem Compromisso
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path></svg>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. NOVA SEÇÃO: LOJA DE PRODUTOS, REDES E ELÉTRICA -->
+        <section id="loja" class="py-20 bg-tecseg-light border-t border-gray-200/70">
+            <div class="container mx-auto px-4 lg:px-8">
+                <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4 reveal" data-anim="up">
+                    <div>
+                        <span class="text-xs font-extrabold uppercase tracking-widest text-tecseg-primary-hover">Pronta Entrega em Vigia</span>
+                        <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-tecseg-dark mt-2">Equipamentos e Acessórios</h2>
+                    </div>
+                    <p class="text-gray-600 max-w-md text-sm">Precisa de peças para rede, segurança ou elétrica? Visite nossa loja física ou solicite cotação pelo formulário.</p>
+                </div>
+
+                <div class="grid md:grid-cols-3 gap-7">
+                    <!-- Categoria 1 -->
+                    <div class="reveal bg-white p-7 rounded-2xl shadow-sm border border-gray-100" data-anim="left" style="transition-delay: 0ms;">
+                        <h3 class="font-display text-lg font-bold text-tecseg-dark mb-4 flex items-center gap-2">
+                            <span class="w-2.5 h-2.5 rounded-full bg-tecseg-primary"></span>
+                            Conectividade e Redes
+                        </h3>
+                        <ul class="space-y-2.5 text-sm text-gray-600 mb-6">
+                            <li>• Roteadores Wi-Fi Dual Band e Mesh</li>
+                            <li>• Switches de alta performance</li>
+                            <li>• Cabos de rede (Cat5e / Cat6) e conectores</li>
+                            <li>• Fontes de alimentação e PoE</li>
+                        </ul>
+                        <button type="button" data-open-form="Cotação de Conectividade e Redes" class="text-xs font-extrabold uppercase tracking-wider text-tecseg-dark hover:text-tecseg-primary-hover flex items-center gap-1">
+                            Consultar Disponibilidade →
+                        </button>
+                    </div>
+
+                    <!-- Categoria 2 -->
+                    <div class="reveal bg-white p-7 rounded-2xl shadow-sm border border-gray-100" data-anim="up" style="transition-delay: 120ms;">
+                        <h3 class="font-display text-lg font-bold text-tecseg-dark mb-4 flex items-center gap-2">
+                            <span class="w-2.5 h-2.5 rounded-full bg-tecseg-primary"></span>
+                            Peças para Segurança
+                        </h3>
+                        <ul class="space-y-2.5 text-sm text-gray-600 mb-6">
+                            <li>• Câmeras Intelbras e acessórios CFTV</li>
+                            <li>• Sensores de presença e magnéticos</li>
+                            <li>• Hastes, isoladores e fios para cerca elétrica</li>
+                            <li>• Controles remotos e placas de motor</li>
+                        </ul>
+                        <button type="button" data-open-form="Cotação de Peças para Segurança" class="text-xs font-extrabold uppercase tracking-wider text-tecseg-dark hover:text-tecseg-primary-hover flex items-center gap-1">
+                            Consultar Disponibilidade →
+                        </button>
+                    </div>
+
+                    <!-- Categoria 3 -->
+                    <div class="reveal bg-white p-7 rounded-2xl shadow-sm border border-gray-100" data-anim="right" style="transition-delay: 240ms;">
+                        <h3 class="font-display text-lg font-bold text-tecseg-dark mb-4 flex items-center gap-2">
+                            <span class="w-2.5 h-2.5 rounded-full bg-tecseg-primary"></span>
+                            Elétrica e Automação
+                        </h3>
+                        <ul class="space-y-2.5 text-sm text-gray-600 mb-6">
+                            <li>• Tomadas, plugues e adaptadores</li>
+                            <li>• Pilhas, baterias seladas 12V e nobreaks</li>
+                            <li>• Relés, temporizadores e módulos Wi-Fi</li>
+                            <li>• Ferramentas e insumos de instalação</li>
+                        </ul>
+                        <button type="button" data-open-form="Cotação de Elétrica e Automação" class="text-xs font-extrabold uppercase tracking-wider text-tecseg-dark hover:text-tecseg-primary-hover flex items-center gap-1">
+                            Consultar Disponibilidade →
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. VELOCÍMETRO ESTILO SPEEDTEST -->
+        <section id="teste" class="py-20 bg-tecseg-darker text-white relative overflow-hidden">
+            <div class="container mx-auto px-4 text-center relative z-10 max-w-3xl">
+                <div class="reveal" data-anim="up">
+                    <span class="inline-flex items-center gap-2 bg-tecseg-primary/15 border border-tecseg-primary/50 text-tecseg-primary text-xs font-extrabold uppercase tracking-widest px-3.5 py-1 rounded-full">
+                        <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                        Medição Real em Tempo Real
+                    </span>
+                    <h2 class="font-display text-3xl sm:text-4xl font-extrabold mt-3 mb-3">Teste a sua Conexão</h2>
+                    <p class="text-gray-400 text-sm sm:text-base mb-10">Transferência real de pacotes para medir latência (Ping), Download e Upload da sua rede atual.</p>
+                </div>
+
+                <div class="reveal bg-gray-900/90 border border-gray-800 rounded-3xl p-8 sm:p-10 shadow-2xl" data-anim="zoom" style="transition-delay: 120ms;">
+                    <!-- Medidor Semicircular -->
+                    <div class="relative w-72 h-36 mx-auto mb-6">
+                        <div class="absolute inset-x-0 bottom-0 h-36 border-8 border-gray-800 rounded-t-full overflow-hidden" style="border-bottom: none;">
+                            <div class="absolute inset-0 bg-gray-950 rounded-t-full"></div>
+                            <div class="absolute inset-0 flex opacity-25">
+                                <div class="w-1/3 bg-red-500"></div>
+                                <div class="w-1/3 bg-yellow-400"></div>
+                                <div class="w-1/3 bg-green-500"></div>
+                            </div>
+                        </div>
+
+                        <!-- Ponteiro -->
+                        <div id="speed-dial" class="absolute left-1/2 bottom-0 w-1.5 h-32 origin-bottom -translate-x-1/2">
+                            <div class="w-full h-full bg-tecseg-primary rounded-t-full"></div>
+                        </div>
+
+                        <!-- Eixo Central -->
+                        <div class="absolute left-1/2 bottom-0 w-8 h-8 bg-tecseg-primary rounded-full -translate-x-1/2 translate-y-1/2 border-4 border-gray-900"></div>
+                    </div>
+
+                    <!-- Leitura Principal -->
+                    <div class="mt-6">
+                        <p id="speed-result" class="font-display text-5xl sm:text-6xl font-extrabold text-white">
+                            0.0 <span class="text-xl font-semibold text-gray-400">Mbps</span>
+                        </p>
+                        <p id="test-status" class="text-sm font-semibold text-tecseg-primary mt-2">Pronto para iniciar • Medição real</p>
+                    </div>
+
+                    <!-- Métricas Detalhadas (Ping / Download / Upload) -->
+                    <div class="grid grid-cols-3 gap-4 max-w-md mx-auto my-8 pt-6 border-t border-gray-800">
+                        <div>
+                            <p class="text-xs uppercase text-gray-400">Ping</p>
+                            <p id="metric-ping" class="font-display text-lg font-bold text-white mt-0.5">-- ms</p>
+                        </div>
+                        <div class="border-x border-gray-800">
+                            <p class="text-xs uppercase text-gray-400">Download</p>
+                            <p id="metric-down" class="font-display text-lg font-bold text-tecseg-primary mt-0.5">-- Mbps</p>
+                        </div>
+                        <div>
+                            <p class="text-xs uppercase text-gray-400">Upload</p>
+                            <p id="metric-up" class="font-display text-lg font-bold text-green-400 mt-0.5">-- Mbps</p>
+                        </div>
+                    </div>
+
+                    <button id="start-test-btn" class="bg-tecseg-primary hover:bg-tecseg-primary-hover text-tecseg-dark font-extrabold py-3.5 px-10 rounded-full text-base shadow-lg transition transform hover:scale-105">
+                        INICIAR TESTE
+                    </button>
+
+                    <!-- Alerta de Feedback -->
+                    <div id="test-feedback" class="hidden mt-6 p-4 rounded-xl bg-gray-800/80 border border-gray-700 text-sm text-gray-200"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. CONTATO E LOCALIZAÇÃO -->
+        <section id="contato" class="py-20 bg-white">
+            <div class="container mx-auto px-4 lg:px-8">
+                <div class="text-center max-w-3xl mx-auto mb-14 reveal" data-anim="up">
+                    <span class="text-xs font-extrabold uppercase tracking-widest text-tecseg-primary-hover">Atendimento</span>
+                    <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-tecseg-dark mt-2 mb-3">Fale Conosco ou Visite a Loja</h2>
+                    <p class="text-gray-600">Estamos prontos para atender você por telefone, WhatsApp ou pessoalmente no centro de Vigia.</p>
+                </div>
+
+                <div class="grid lg:grid-cols-12 gap-10 items-start max-w-6xl mx-auto">
+
+                    <!-- Coluna de Contatos -->
+                    <div class="lg:col-span-5 space-y-5 reveal" data-anim="left">
+                        <button type="button" data-open-form="Atendimento Comercial / WhatsApp" class="w-full text-left flex items-start gap-4 p-5 rounded-2xl bg-tecseg-light hover:bg-yellow-50 border border-gray-100 transition">
+                            <div class="w-11 h-11 rounded-xl bg-green-500 text-white flex items-center justify-center flex-shrink-0">
+                                <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M12.04 2C7.26 2 3.32 5.94 3.32 10.72c0 2.21.78 4.31 2.22 5.92L4 20l4.3-1.12c1.55.88 3.3 1.34 5.06 1.34C16.82 20.22 20.76 16.28 20.76 11.5c0-4.78-3.94-8.72-8.72-8.72zm.04 15.34c-1.63 0-3.15-.43-4.48-1.2l-.32-.19-3.32.87.89-3.26-.2-.33c-.77-1.28-1.17-2.73-1.17-4.27 0-3.9 3.17-7.07 7.07-7.07 3.9 0 7.07 3.17 7.07 7.07 0 3.9-3.17 7.07-7.07 7.07z"/></svg>
+                            </div>
+                            <div>
+                                <p class="text-xs font-bold uppercase text-gray-400">Comercial & WhatsApp</p>
+                                <p class="font-display text-lg font-bold text-tecseg-dark">(91) 98082-4195</p>
+                                <p class="text-xs text-green-600 font-semibold mt-0.5">Abrir formulário para o WhatsApp →</p>
+                            </div>
+                        </button>
+
+                        <a href="tel:+5591992570548" class="flex items-start gap-4 p-5 rounded-2xl bg-tecseg-light hover:bg-gray-100 border border-gray-100 transition">
+                            <div class="w-11 h-11 rounded-xl bg-tecseg-dark text-tecseg-primary flex items-center justify-center flex-shrink-0">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path></svg>
+                            </div>
+                            <div>
+                                <p class="text-xs font-bold uppercase text-gray-400">Suporte Técnico</p>
+                                <p class="font-display text-lg font-bold text-tecseg-dark">(91) 99257-0548</p>
+                                <p class="text-xs text-gray-500 mt-0.5">Atendimento especializado</p>
+                            </div>
+                        </a>
+
+                        <div class="flex items-start gap-4 p-5 rounded-2xl bg-tecseg-light border border-gray-100">
+                            <div class="w-11 h-11 rounded-xl bg-tecseg-dark text-tecseg-primary flex items-center justify-center flex-shrink-0">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
+                            </div>
+                            <div>
+                                <p class="text-xs font-bold uppercase text-gray-400">E-mail</p>
+                                <p class="font-semibold text-tecseg-dark break-all">tecsegvigia@hotmail.com</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-4 p-5 rounded-2xl bg-tecseg-light border border-gray-100">
+                            <div class="w-11 h-11 rounded-xl bg-tecseg-primary text-tecseg-dark flex items-center justify-center flex-shrink-0">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+                            </div>
+                            <div>
+                                <p class="text-xs font-bold uppercase text-gray-400">Loja Física</p>
+                                <p class="font-bold text-tecseg-dark">Rua do Solimão, Loja 02</p>
+                                <p class="text-sm text-gray-600">Entre Pedro Raiol e Duque — Vigia, PA</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Mapa Responsivo -->
+                    <div class="lg:col-span-7 reveal bg-tecseg-light p-2 rounded-2xl shadow-lg border border-gray-200 overflow-hidden" data-anim="right" style="transition-delay: 120ms;">
+                        <iframe
+                            src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d456.46635022699405!2d-48.14457897155419!3d-0.8560041169963968!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x92a6815db5d8ff6b%3A0x8a8ea7d4979edfa1!2sTECSEG%20TELECOM!5e1!3m2!1spt-BR!2sbr!4v1764182159910!5m2!1spt-BR!2sbr"
+                            class="w-full h-[420px] rounded-xl"
+                            style="border:0;"
+                            allowfullscreen=""
+                            loading="lazy"
+                            referrerpolicy="no-referrer-when-downgrade">
+                        </iframe>
+                    </div>
+
+                </div>
+            </div>
+        </section>
 
     </main>
 
+    <!-- FOOTER -->
+    <footer class="bg-tecseg-darker text-white py-10 border-t border-gray-800">
+        <div class="container mx-auto px-4 lg:px-8 flex flex-col sm:flex-row justify-between items-center gap-4 text-center sm:text-left">
+            <div>
+                <p class="font-display font-bold text-lg text-white">TECSEG <span class="text-tecseg-primary">TECNOLOGIAS</span></p>
+                <p class="text-xs text-gray-400 mt-1">Internet de Fibra Óptica e Segurança Eletrônica em Vigia - PA.</p>
+            </div>
+            <p class="text-xs text-gray-500">&copy; 2026 TECSEG Tecnologias. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+
+    <!-- MODAL TECNOLÓGICO CONCISO PARA WHATSAPP -->
+    <div id="request-modal" role="dialog" aria-modal="true" aria-labelledby="request-modal-title" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-md overflow-y-auto">
+        <div id="request-modal-card" class="relative w-full max-w-xl bg-tecseg-darker text-white rounded-3xl tech-modal-card border border-gray-800 p-6 sm:p-7 my-8 max-h-[90vh] overflow-y-auto overflow-x-hidden">
+            <div class="absolute inset-0 tech-grid-bg tech-glow opacity-70 pointer-events-none"></div>
+
+            <div class="relative z-10">
+                <div class="flex items-start justify-between gap-4 pb-4 border-b border-gray-800">
+                    <div>
+                        <span class="inline-flex items-center gap-2 bg-tecseg-primary/15 border border-tecseg-primary/50 text-tecseg-primary text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-full">
+                            <span class="w-2 h-2 rounded-full bg-tecseg-primary animate-ping"></span>
+                            TECSEG • Primeiro Contato
+                        </span>
+                        <h2 id="request-modal-title" class="font-display text-2xl font-extrabold text-white mt-2">Falar com a <span class="text-tecseg-primary">TECSEG</span></h2>
+                        <p class="text-xs sm:text-sm text-gray-400 mt-1">Envio rápido direto para o WhatsApp da equipe.</p>
+                    </div>
+                    <button id="close-modal-btn" type="button" aria-label="Fechar formulário" class="w-10 h-10 rounded-full bg-gray-900 hover:bg-tecseg-primary text-gray-300 hover:text-tecseg-dark border border-gray-800 flex items-center justify-center font-bold text-lg flex-shrink-0 transition">
+                        &times;
+                    </button>
+                </div>
+
+                <form id="tecseg-request-form" class="space-y-4 mt-5">
+                    <div class="grid sm:grid-cols-2 gap-4">
+                        <div>
+                            <label for="client-name" class="block text-xs font-bold uppercase tracking-wider text-gray-300 mb-1.5">Nome *</label>
+                            <input id="client-name" name="name" type="text" required placeholder="Seu nome" class="w-full px-4 py-2.5 rounded-xl border border-gray-800 bg-gray-900/90 focus:bg-gray-900 focus:border-tecseg-primary focus:ring-2 focus:ring-tecseg-primary/25 outline-none text-sm font-medium text-white placeholder-gray-500 transition">
+                        </div>
+
+                        <div>
+                            <label for="client-phone" class="block text-xs font-bold uppercase tracking-wider text-gray-300 mb-1.5">WhatsApp *</label>
+                            <input id="client-phone" name="phone" type="tel" required placeholder="(91) 98000-0000" class="w-full px-4 py-2.5 rounded-xl border border-gray-800 bg-gray-900/90 focus:bg-gray-900 focus:border-tecseg-primary focus:ring-2 focus:ring-tecseg-primary/25 outline-none text-sm font-medium text-white placeholder-gray-500 transition">
+                        </div>
+                    </div>
+
+                    <div class="grid sm:grid-cols-2 gap-4">
+                        <div>
+                            <label for="service-select" class="block text-xs font-bold uppercase tracking-wider text-gray-300 mb-1.5">Assunto / Plano *</label>
+                            <select id="service-select" name="service" required class="w-full px-4 py-2.5 rounded-xl border border-gray-800 bg-gray-900/90 focus:bg-gray-900 focus:border-tecseg-primary focus:ring-2 focus:ring-tecseg-primary/25 outline-none text-sm font-semibold text-tecseg-primary transition">
+                                <option value="Atendimento Geral / WhatsApp">Atendimento Geral / WhatsApp</option>
+                                <option value="Consulta de Viabilidade de Fibra Óptica">Consulta de Viabilidade de Fibra Óptica</option>
+                                <option value="Plano Básico 50 Mbps (R$ 80,00/mês)">Plano Básico 50 Mbps (R$ 80,00/mês)</option>
+                                <option value="Plano Médio 100 Mbps (R$ 100,00/mês)">Plano Médio 100 Mbps (R$ 100,00/mês)</option>
+                                <option value="Plano Turbo 200 Mbps (R$ 130,00/mês)">Plano Turbo 200 Mbps (R$ 130,00/mês)</option>
+                                <option value="Plano ULTRA 300 Mbps+ (R$ 150,50/mês)">Plano ULTRA 300 Mbps+ (R$ 150,50/mês)</option>
+                                <option value="Orçamento de Segurança Eletrônica">Orçamento de Segurança Eletrônica</option>
+                                <option value="Orçamento de Segurança Eletrônica (CFTV / Alarme / Cerca / Portão)">Orçamento de Segurança Eletrônica (CFTV / Alarme / Cerca / Portão)</option>
+                                <option value="Cotação de Conectividade e Redes">Cotação de Conectividade e Redes</option>
+                                <option value="Cotação de Peças para Segurança">Cotação de Peças para Segurança</option>
+                                <option value="Cotação de Elétrica e Automação">Cotação de Elétrica e Automação</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label for="client-neighborhood" class="block text-xs font-bold uppercase tracking-wider text-gray-300 mb-1.5">Bairro / Localidade</label>
+                            <input id="client-neighborhood" name="neighborhood" type="text" placeholder="Ex.: Centro, Vigia - PA" class="w-full px-4 py-2.5 rounded-xl border border-gray-800 bg-gray-900/90 focus:bg-gray-900 focus:border-tecseg-primary focus:ring-2 focus:ring-tecseg-primary/25 outline-none text-sm font-medium text-white placeholder-gray-500 transition">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label for="client-description" class="block text-xs font-bold uppercase tracking-wider text-gray-300 mb-1.5">Como podemos ajudar? *</label>
+                        <textarea id="client-description" name="description" rows="3" required placeholder="Ex.: Quero saber se tem fibra no meu bairro, tirar dúvida sobre câmeras ou cotar um produto..." class="w-full px-4 py-2.5 rounded-xl border border-gray-800 bg-gray-900/90 focus:bg-gray-900 focus:border-tecseg-primary focus:ring-2 focus:ring-tecseg-primary/25 outline-none text-sm font-medium text-white placeholder-gray-500 transition resize-y"></textarea>
+                    </div>
+
+                    <div id="form-alert" class="hidden p-3.5 rounded-xl text-sm font-medium"></div>
+
+                    <div class="flex flex-col sm:flex-row items-center justify-between gap-3 pt-3 border-t border-gray-800/90">
+                        <p class="text-xs text-gray-400">
+                            WhatsApp: <span class="font-bold text-tecseg-primary">(91) 98082-4195</span>
+                        </p>
+
+                        <div class="flex flex-wrap items-center gap-2.5 w-full sm:w-auto justify-end">
+                            <button id="copy-summary-btn" type="button" class="w-full sm:w-auto border border-gray-700 hover:border-tecseg-primary text-gray-200 hover:text-tecseg-primary font-bold py-3 px-4 rounded-xl text-xs sm:text-sm transition">
+                                Copiar
+                            </button>
+                            <button type="submit" class="w-full sm:w-auto bg-green-500 hover:bg-green-600 text-white font-extrabold py-3 px-6 rounded-xl text-xs sm:text-sm shadow-lg shadow-green-500/20 transition flex items-center justify-center gap-2">
+                                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12.04 2C7.26 2 3.32 5.94 3.32 10.72c0 2.21.78 4.31 2.22 5.92L4 20l4.3-1.12c1.55.88 3.3 1.34 5.06 1.34C16.82 20.22 20.76 16.28 20.76 11.5c0-4.78-3.94-8.72-8.72-8.72zm.04 15.34c-1.63 0-3.15-.43-4.48-1.2l-.32-.19-3.32.87.89-3.26-.2-.33c-.77-1.28-1.17-2.73-1.17-4.27 0-3.9 3.17-7.07 7.07-7.07 3.9 0 7.07 3.17 7.07 7.07 0 3.9-3.17 7.07-7.07 7.07z"/></svg>
+                                Enviar no WhatsApp
+                            </button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- BOTÃO FLUTUANTE WHATSAPP -->
+    <button type="button" data-open-form="Atendimento Rápido / WhatsApp" aria-label="Solicitar atendimento pelo WhatsApp" class="fixed bottom-6 right-6 z-40 bg-green-500 hover:bg-green-600 text-white p-4 rounded-full shadow-2xl whatsapp-pulse transition-transform hover:scale-110">
+        <svg class="w-7 h-7" fill="currentColor" viewBox="0 0 24 24"><path d="M12.04 2C7.26 2 3.32 5.94 3.32 10.72c0 2.21.78 4.31 2.22 5.92L4 20l4.3-1.12c1.55.88 3.3 1.34 5.06 1.34C16.82 20.22 20.76 16.28 20.76 11.5c0-4.78-3.94-8.72-8.72-8.72zm.04 15.34c-1.63 0-3.15-.43-4.48-1.2l-.32-.19-3.32.87.89-3.26-.2-.33c-.77-1.28-1.17-2.73-1.17-4.27 0-3.9 3.17-7.07 7.07-7.07 3.9 0 7.07 3.17 7.07 7.07 0 3.9-3.17 7.07-7.07 7.07z"/></svg>
+    </button>
+
+    <!-- SCRIPTS -->
     <script>
-        document.getElementById('menu-button').addEventListener('click', function() {
-            const mobileMenu = document.getElementById('mobile-menu');
-            mobileMenu.classList.toggle('hidden');
-        });
+        const TECSEG_WHATSAPP = '5591980824195';
 
-        // JavaScript para o Header fixo e com sombra ao rolar
-        window.addEventListener('scroll', function() {
-            const header = document.getElementById('header');
-            if (window.scrollY > 50) {
-                header.classList.add('scrolled');
-            } else {
-                header.classList.remove('scrolled');
-            }
-        });
-
-        // JavaScript para o Efeito de Rolagem (Scroll Fade In)
-        const faders = document.querySelectorAll('.scroll-fade');
-        const appearOptions = { threshold: 0.2 }; // Aparece quando 20% do elemento está visível
-
-        const appearOnScroll = new IntersectionObserver(function(entries, appearOnScroll) {
-            entries.forEach(entry => {
-                if (!entry.isIntersecting) {
-                    return;
-                }
-                entry.target.classList.add('show');
-                appearOnScroll.unobserve(entry.target);
-            });
-        }, appearOptions);
-
-        faders.forEach(fader => {
-            appearOnScroll.observe(fader);
-        });
-
-        // JavaScript para o Carousel
-        const slides = document.querySelectorAll('#carousel .slide');
-        const dots = document.querySelectorAll('#carousel-nav .dot');
+        // 1. Carrossel Hero + Animação Direcional + Barra de Progresso
         let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        const dots = document.querySelectorAll('.dot');
+        const progressBar = document.getElementById('slide-progress-bar');
+        let slideInterval;
+
+        function restartProgressBar() {
+            if (!progressBar) return;
+            progressBar.classList.remove('running');
+            void progressBar.offsetWidth;
+            progressBar.classList.add('running');
+        }
+
+        function triggerSlideTextEntrance(slideEl) {
+            slideEl.classList.remove('slide-active');
+            void slideEl.offsetWidth;
+            requestAnimationFrame(() => {
+                slideEl.classList.add('slide-active');
+            });
+        }
 
         function showSlide(index) {
             slides.forEach((slide, i) => {
-                slide.classList.remove('opacity-100');
-                slide.classList.add('opacity-0');
-                dots[i].classList.remove('opacity-100');
-                dots[i].classList.add('opacity-50');
-
                 if (i === index) {
-                    slide.classList.remove('opacity-0');
-                    slide.classList.add('opacity-100');
-                    dots[i].classList.remove('opacity-50');
-                    dots[i].classList.add('opacity-100');
+                    slide.classList.remove('opacity-0', 'pointer-events-none');
+                    slide.classList.add('opacity-100', 'z-10');
+                    triggerSlideTextEntrance(slide);
+                } else {
+                    slide.classList.remove('opacity-100', 'z-10', 'slide-active');
+                    slide.classList.add('opacity-0', 'pointer-events-none');
                 }
             });
-            currentSlide = index;
+
+            dots.forEach((dot, i) => {
+                if (i === index) {
+                    dot.classList.remove('w-2.5', 'bg-white/50');
+                    dot.classList.add('w-8', 'bg-tecseg-primary');
+                } else {
+                    dot.classList.remove('w-8', 'bg-tecseg-primary');
+                    dot.classList.add('w-2.5', 'bg-white/50');
+                }
+            });
+
+            restartProgressBar();
         }
 
         function nextSlide() {
@@ -628,70 +1009,389 @@
             showSlide(currentSlide);
         }
 
-        // Adiciona funcionalidade aos pontos de navegação
-        dots.forEach((dot, index) => {
-            dot.addEventListener('click', () => showSlide(index));
+        function prevSlide() {
+            currentSlide = (currentSlide - 1 + slides.length) % slides.length;
+            showSlide(currentSlide);
+        }
+
+        function resetTimer() {
+            clearInterval(slideInterval);
+            slideInterval = setInterval(nextSlide, 7000);
+        }
+
+        document.getElementById('next-slide').addEventListener('click', () => { nextSlide(); resetTimer(); });
+        document.getElementById('prev-slide').addEventListener('click', () => { prevSlide(); resetTimer(); });
+        dots.forEach((dot, idx) => {
+            dot.addEventListener('click', () => { currentSlide = idx; showSlide(currentSlide); resetTimer(); });
         });
 
-        // Inicializa o primeiro slide e o auto-play (a cada 5 segundos)
-        showSlide(currentSlide);
-        setInterval(nextSlide, 5000);
+        showSlide(0);
+        resetTimer();
 
-        // JavaScript para o Teste de Conexão Simulado
-        const startButton = document.getElementById('start-test-button');
+        // 2. Velocímetro Estilo Speedtest (Ping, Download e Upload em Fluxo Real)
+        const startTestBtn = document.getElementById('start-test-btn');
         const speedDial = document.getElementById('speed-dial');
-        const currentSpeedText = document.getElementById('current-speed-text');
-        const testResults = document.getElementById('test-results');
-        const downloadResult = document.getElementById('download-result');
-        const uploadResult = document.getElementById('upload-result');
+        const speedResult = document.getElementById('speed-result');
+        const testStatus = document.getElementById('test-status');
+        const metricPing = document.getElementById('metric-ping');
+        const metricDown = document.getElementById('metric-down');
+        const metricUp = document.getElementById('metric-up');
+        const testFeedback = document.getElementById('test-feedback');
 
-        startButton.addEventListener('click', function() {
-            // Esconde resultados anteriores e reinicia o ponteiro
-            testResults.classList.add('hidden');
-            startButton.disabled = true;
-            startButton.textContent = 'Testando... Aguarde!';
-            speedDial.style.transform = 'rotate(-135deg)';
-            currentSpeedText.textContent = '0';
+        function setDialSpeed(mbps) {
+            const safeMbps = Math.max(0, Number(mbps) || 0);
+            const angle = Math.min((safeMbps / 400) * 270 - 135, 135);
+            speedDial.style.transform = `rotate(${angle}deg)`;
+            speedResult.innerHTML = `${safeMbps.toFixed(1)} <span class="text-xl font-semibold text-gray-400">Mbps</span>`;
+        }
 
-            // Simulação do Teste de Download (Atinge o pico de 200 Mbps)
-            let currentDownload = 0;
-            const targetDownload = 200; // Simulação: atinge o plano popular
-            const downloadInterval = setInterval(() => {
-                if (currentDownload < targetDownload) {
-                    currentDownload += Math.floor(Math.random() * 20) + 10; // Incremento aleatório
-                    if (currentDownload > targetDownload) currentDownload = targetDownload;
+        function fetchWithTimeout(url, options = {}, timeoutMs = 6000) {
+            const controller = new AbortController();
+            const timer = setTimeout(() => controller.abort(), timeoutMs);
+            return fetch(url, { ...options, signal: controller.signal })
+                .finally(() => clearTimeout(timer));
+        }
 
-                    // Cálculo da rotação: 270 graus totais (de -135 a +135). 500 Mbps max.
-                    const maxSpeed = 500;
-                    const rotation = -135 + (currentDownload / maxSpeed) * 270;
-                    speedDial.style.transform = `rotate(${rotation}deg)`;
-                    currentSpeedText.textContent = currentDownload;
-                } else {
-                    clearInterval(downloadInterval);
+        async function runPingTest(rounds = 5) {
+            const samples = [];
+            for (let i = 0; i < rounds; i++) {
+                const t0 = performance.now();
+                try {
+                    await fetchWithTimeout(`https://speed.cloudflare.com/__down?bytes=100&r=${Date.now()}_${i}`, {
+                        cache: 'no-store',
+                        mode: 'cors'
+                    }, 3500);
+                    const rtt = performance.now() - t0;
+                    if (rtt > 0 && rtt < 3000) samples.push(rtt);
+                } catch (_) {}
+            }
+            if (!samples.length) throw new Error('Ping indisponível');
+            samples.sort((a, b) => a - b);
+            const clean = samples.length >= 3 ? samples.slice(0, -1) : samples;
+            return Math.max(1, Math.round(clean.reduce((s, n) => s + n, 0) / clean.length));
+        }
 
-                    // Simulação do Teste de Upload (Metade do Download)
-                    let currentUpload = 0;
-                    const targetUpload = Math.floor(targetDownload / 2);
-                    const uploadInterval = setInterval(() => {
-                        if (currentUpload < targetUpload) {
-                            currentUpload += Math.floor(Math.random() * 5) + 5;
-                            if (currentUpload > targetUpload) currentUpload = targetUpload;
-                        } else {
-                            clearInterval(uploadInterval);
+        async function runDownloadTest(durationMs = 4500, streams = 3) {
+            const start = performance.now();
+            const deadline = start + durationMs;
+            let totalBytes = 0;
 
-                            // Exibe os resultados finais
-                            downloadResult.textContent = `${targetDownload} Mbps`;
-                            uploadResult.textContent = `${targetUpload} Mbps`;
-                            testResults.classList.remove('hidden');
-                            startButton.textContent = 'Iniciar Novo Teste';
-                            startButton.disabled = false;
-                        }
-                    }, 150); // Velocidade do upload
-
+            const worker = async (id) => {
+                let reqIndex = 0;
+                while (performance.now() < deadline) {
+                    reqIndex++;
+                    const url = `https://speed.cloudflare.com/__down?bytes=8000000&r=${Date.now()}_${id}_${reqIndex}`;
+                    try {
+                        const res = await fetchWithTimeout(url, { cache: 'no-store', mode: 'cors' }, 5000);
+                        if (!res.ok) break;
+                        const buf = await res.arrayBuffer();
+                        totalBytes += buf.byteLength;
+                        const elapsedSec = Math.max((performance.now() - start) / 1000, 0.1);
+                        const liveMbps = (totalBytes * 8) / (elapsedSec * 1e6);
+                        setDialSpeed(liveMbps);
+                    } catch (_) {
+                        break;
+                    }
                 }
-            }, 100); // Velocidade do download
-        });
-    </script>
+            };
 
+            await Promise.all(Array.from({ length: streams }, (_, idx) => worker(idx)));
+
+            const finalSec = Math.max((performance.now() - start) / 1000, 0.1);
+            if (totalBytes <= 0) throw new Error('Download indisponível');
+            return Number(((totalBytes * 8) / (finalSec * 1e6)).toFixed(1));
+        }
+
+        async function runUploadTest(durationMs = 3500, streams = 2) {
+            const blockSize = 1.5 * 1024 * 1024;
+            const block = new Uint8Array(blockSize);
+            for (let i = 0; i < block.length; i += 4096) {
+                block[i] = (i * 13) & 255;
+            }
+            const blob = new Blob([block], { type: 'application/octet-stream' });
+
+            const start = performance.now();
+            const deadline = start + durationMs;
+            let sentBytes = 0;
+
+            const worker = async (id) => {
+                let reqIndex = 0;
+                while (performance.now() < deadline) {
+                    reqIndex++;
+                    try {
+                        const res = await fetchWithTimeout(
+                            `https://speed.cloudflare.com/__up?r=${Date.now()}_${id}_${reqIndex}`,
+                            {
+                                method: 'POST',
+                                body: blob,
+                                cache: 'no-store',
+                                mode: 'cors'
+                            },
+                            5000
+                        );
+                        if (!res.ok) break;
+                        sentBytes += blockSize;
+                        const elapsedSec = Math.max((performance.now() - start) / 1000, 0.1);
+                        const liveMbps = (sentBytes * 8) / (elapsedSec * 1e6);
+                        setDialSpeed(liveMbps);
+                    } catch (_) {
+                        break;
+                    }
+                }
+            };
+
+            await Promise.all(Array.from({ length: streams }, (_, idx) => worker(idx)));
+
+            const finalSec = Math.max((performance.now() - start) / 1000, 0.1);
+            if (sentBytes <= 0) throw new Error('Upload indisponível');
+            return Number(((sentBytes * 8) / (finalSec * 1e6)).toFixed(1));
+        }
+
+        function getConnectionDiagnosis(pingMs, downMbps) {
+            if (downMbps !== null && downMbps >= 100 && (pingMs === null || pingMs <= 60)) {
+                return 'Conexão excelente para streaming 4K, chamadas de vídeo e jogos online.';
+            }
+            if (downMbps !== null && downMbps >= 30) {
+                return 'Conexão estável para navegação, redes sociais e vídeos em HD/Full HD.';
+            }
+            return 'Velocidade reduzida ou instável no momento. Se precisar de verificação técnica, fale com a TECSEG.';
+        }
+
+        startTestBtn.addEventListener('click', async () => {
+            startTestBtn.disabled = true;
+            startTestBtn.classList.add('opacity-50', 'cursor-not-allowed');
+            startTestBtn.textContent = 'TESTANDO...';
+            testFeedback.classList.add('hidden');
+
+            metricPing.textContent = '...';
+            metricDown.textContent = '...';
+            metricUp.textContent = '...';
+            setDialSpeed(0);
+
+            let pingMs = null;
+            let downMbps = null;
+            let upMbps = null;
+
+            try {
+                testStatus.textContent = 'Medindo Ping real...';
+                pingMs = await runPingTest(5);
+                metricPing.textContent = `${pingMs} ms`;
+            } catch (_) {
+                metricPing.textContent = 'Bloqueado/N/D';
+            }
+
+            try {
+                testStatus.textContent = 'Medindo Download real...';
+                downMbps = await runDownloadTest(4500, 3);
+                metricDown.textContent = `${downMbps.toFixed(1)} Mbps`;
+                setDialSpeed(downMbps);
+            } catch (_) {
+                metricDown.textContent = 'N/D';
+            }
+
+            try {
+                testStatus.textContent = 'Medindo Upload real...';
+                upMbps = await runUploadTest(3500, 2);
+                metricUp.textContent = `${upMbps.toFixed(1)} Mbps`;
+                setDialSpeed(upMbps);
+            } catch (_) {
+                metricUp.textContent = 'Bloqueado/N/D';
+            }
+
+            setDialSpeed(downMbps ?? upMbps ?? 0);
+            const measuredAt = new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+
+            if (downMbps === null && upMbps === null && pingMs === null) {
+                testStatus.textContent = 'Teste bloqueado pela rede ou sem internet';
+                testFeedback.innerHTML = `Alguns firewalls, bloqueadores ou redes locais bloqueiam testes externos. Verifique sua conexão ou <button type="button" data-open-form="Suporte de Conexão / Teste de Velocidade" class="text-tecseg-primary underline font-bold">solicite suporte à TECSEG</button>.`;
+            } else {
+                testStatus.textContent = `Medição concluída às ${measuredAt}`;
+                const diagnosis = getConnectionDiagnosis(pingMs, downMbps);
+                const upNote = upMbps === null ? ' <span class="text-xs text-gray-400">(Upload pode ser bloqueado por firewall/rede local)</span>' : '';
+                testFeedback.innerHTML = `Download: <strong>${downMbps !== null ? `${downMbps.toFixed(1)} Mbps` : 'N/D'}</strong> • Upload: <strong>${upMbps !== null ? `${upMbps.toFixed(1)} Mbps` : 'N/D'}</strong> • Ping: <strong>${pingMs !== null ? `${pingMs} ms` : 'N/D'}</strong>${upNote}.<br><span class="text-gray-300 mt-1 inline-block">${diagnosis}</span> <a href="#planos" class="text-tecseg-primary underline font-bold ml-1">Ver Planos Fibra →</a>`;
+            }
+
+            testFeedback.classList.remove('hidden');
+            startTestBtn.disabled = false;
+            startTestBtn.classList.remove('opacity-50', 'cursor-not-allowed');
+            startTestBtn.textContent = 'TESTAR NOVAMENTE';
+        });
+
+        // 3. Modal Tecnológico Conciso Direcionando para o WhatsApp da TECSEG
+        const requestModal = document.getElementById('request-modal');
+        const closeModalBtn = document.getElementById('close-modal-btn');
+        const requestForm = document.getElementById('tecseg-request-form');
+        const serviceSelect = document.getElementById('service-select');
+        const clientNameInput = document.getElementById('client-name');
+        const clientPhoneInput = document.getElementById('client-phone');
+        const clientNeighborhoodInput = document.getElementById('client-neighborhood');
+        const clientDescriptionInput = document.getElementById('client-description');
+        const formAlert = document.getElementById('form-alert');
+        const copySummaryBtn = document.getElementById('copy-summary-btn');
+
+        function showFormAlert(messageHtml, type = 'info') {
+            formAlert.classList.remove('hidden', 'bg-red-950/80', 'text-red-300', 'border-red-800', 'bg-emerald-950/80', 'text-emerald-300', 'border-emerald-700', 'border');
+            formAlert.classList.add('border');
+            if (type === 'error') {
+                formAlert.classList.add('bg-red-950/80', 'text-red-300', 'border-red-800');
+            } else {
+                formAlert.classList.add('bg-emerald-950/80', 'text-emerald-300', 'border-emerald-700');
+            }
+            formAlert.innerHTML = messageHtml;
+        }
+
+        function hideFormAlert() {
+            formAlert.classList.add('hidden');
+            formAlert.innerHTML = '';
+        }
+
+        function openRequestModalWithService(serviceLabel) {
+            if (serviceLabel) {
+                const exists = Array.from(serviceSelect.options).some(opt => opt.value === serviceLabel);
+                if (!exists) {
+                    const customOption = document.createElement('option');
+                    customOption.value = serviceLabel;
+                    customOption.textContent = serviceLabel;
+                    serviceSelect.appendChild(customOption);
+                }
+                serviceSelect.value = serviceLabel;
+            }
+
+            hideFormAlert();
+            requestModal.classList.remove('hidden');
+            requestModal.classList.add('flex');
+            document.body.classList.add('overflow-hidden');
+
+            setTimeout(() => {
+                if (!clientNameInput.value.trim()) {
+                    clientNameInput.focus();
+                } else if (!clientDescriptionInput.value.trim()) {
+                    clientDescriptionInput.focus();
+                }
+            }, 120);
+        }
+
+        function closeRequestModal() {
+            requestModal.classList.add('hidden');
+            requestModal.classList.remove('flex');
+            document.body.classList.remove('overflow-hidden');
+        }
+
+        document.addEventListener('click', (event) => {
+            const trigger = event.target.closest('[data-open-form]');
+            if (trigger) {
+                event.preventDefault();
+                if (mobileMenu) mobileMenu.classList.add('hidden');
+                const serviceName = trigger.getAttribute('data-open-form') || '';
+                openRequestModalWithService(serviceName);
+                return;
+            }
+
+            if (event.target === requestModal) {
+                closeRequestModal();
+            }
+        });
+
+        closeModalBtn.addEventListener('click', closeRequestModal);
+
+        document.addEventListener('keydown', (event) => {
+            if (event.key === 'Escape' && !requestModal.classList.contains('hidden')) {
+                closeRequestModal();
+            }
+        });
+
+        function buildWhatsAppMessage() {
+            const name = clientNameInput.value.trim();
+            const phone = clientPhoneInput.value.trim();
+            const service = serviceSelect.value.trim();
+            const neighborhood = clientNeighborhoodInput.value.trim();
+            const description = clientDescriptionInput.value.trim();
+
+            const lines = [
+                'Olá *TECSEG TECNOLOGIAS*! Vim pelo site:',
+                '',
+                `• *Assunto / Plano:* ${service}`,
+                `• *Nome:* ${name}`,
+                `• *WhatsApp:* ${phone}`
+            ];
+
+            if (neighborhood) {
+                lines.push(`• *Bairro / Localidade:* ${neighborhood}`);
+            }
+
+            lines.push(`• *Mensagem:* ${description}`);
+            return lines.join('\n');
+        }
+
+        function validateRequestForm() {
+            if (
+                !clientNameInput.value.trim() ||
+                !clientPhoneInput.value.trim() ||
+                !clientDescriptionInput.value.trim()
+            ) {
+                showFormAlert('Preencha nome, WhatsApp e mensagem para enviar.', 'error');
+                return false;
+            }
+            return true;
+        }
+
+        requestForm.addEventListener('submit', (event) => {
+            event.preventDefault();
+            if (!validateRequestForm()) return;
+
+            const message = buildWhatsAppMessage();
+            const url = `https://wa.me/${TECSEG_WHATSAPP}?text=${encodeURIComponent(message)}`;
+            const opened = window.open(url, '_blank', 'noopener,noreferrer');
+
+            if (opened) {
+                showFormAlert('Abrindo o WhatsApp da TECSEG...', 'success');
+            } else {
+                showFormAlert(`Se não abriu automaticamente, <a href="${url}" target="_blank" rel="noopener noreferrer" class="underline font-bold">clique aqui</a>.`, 'success');
+            }
+        });
+
+        copySummaryBtn.addEventListener('click', async () => {
+            if (!validateRequestForm()) return;
+            const message = buildWhatsAppMessage();
+            try {
+                await navigator.clipboard.writeText(message);
+                showFormAlert('Resumo copiado!', 'success');
+            } catch (_) {
+                showFormAlert('Não foi possível copiar neste navegador.', 'error');
+            }
+        });
+
+        // 4. Menu Mobile
+        const menuButton = document.getElementById('menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        menuButton.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        document.querySelectorAll('.mobile-link').forEach(link => {
+            link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+        });
+
+        // 5. Animação ao rolar (IntersectionObserver) + Barra de Progresso
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.12 });
+
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        const scrollProgressEl = document.getElementById('scroll-progress');
+        window.addEventListener('scroll', () => {
+            if (!scrollProgressEl) return;
+            const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+            const percent = docHeight > 0 ? Math.min(Math.max((window.scrollY / docHeight) * 100, 0), 100) : 0;
+            scrollProgressEl.style.width = `${percent}%`;
+        }, { passive: true });
+    </script>
 </body>
 </html>
